@@ -591,7 +591,7 @@ export function SettingsView() {
               <div className="flex justify-between">
                 <span className="text-text-secondary">Instituição:</span>
                 <span className="font-semibold text-text-primary">
-                  Fatec SENAI Félix Guisard
+                  SENAI Félix Guisard
                 </span>
               </div>
               <div className="flex justify-between">
