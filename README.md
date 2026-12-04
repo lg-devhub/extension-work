@@ -24,8 +24,9 @@ Projeto de Extensão Universitária desenvolvido na **Faculdade de Tecnologia SE
 8. [Acesso Inicial e Controle de Permissões (RBAC)](#8-acesso-inicial-e-controle-de-permissões-rbac)
 9. [Armazenamento de Dados e Planilhas Excel](#9-armazenamento-de-dados-e-planilhas-excel)
 10. [Como Fazer Deploy na Vercel](#10-como-fazer-deploy-na-vercel)
-11. [Documentação de Engenharia e Próximos Passos](#11-documentação-de-engenharia-e-próximos-passos)
+11. [Documentação de Engenharia](#11-documentação-de-engenharia)
 12. [Solução de Problemas Comuns](#12-solução-de-problemas-comuns)
+13. [Validação Técnica e Testes](#13-validação-técnica-e-testes)
 
 ---
 
@@ -99,13 +100,15 @@ A interface segue uma linha de **SaaS moderno com minimalismo orgânico**, prior
 ├── docs/                             # Documentação de engenharia e agentes de IA
 │   ├── AGENTS.md                     # Regras de arquitetura, design system e RBAC
 │   ├── SKILL.md                      # Guia técnico de desenvolvimento e padrões
-│   └── PROXIMOS_PASSOS.md            # Roteiro oficial passo a passo (12 passos)
+│   ├── PROXIMOS_PASSOS.md            # Roteiro oficial de evolução (12 passos concluídos)
+│   └── VALIDACAO_FINAL.md            # Evidências de validação técnica, E2E e deploy
 ├── src/
 │   ├── app/
-│   │   ├── globals.css               # Variáveis CSS, base Tailwind e animações
-│   │   ├── layout.tsx                # Layout raiz, fontes e DespensaProvider
+│   │   ├── globals.css               # Variáveis CSS (Light/Dark), base Tailwind e animações
+│   │   ├── layout.tsx                # Layout raiz, fontes locais, ThemeProvider e DespensaProvider
 │   │   ├── page.tsx                  # Redirecionamento inicial para /login
 │   │   ├── login/page.tsx            # Rota pública de autenticação
+│   │   ├── api/                      # API Routes (health, database/* e excel/*)
 │   │   └── (dashboard)/              # Rotas protegidas por AuthGuard
 │   │       ├── layout.tsx            # Shell com Sidebar, Header e MobileNavigation
 │   │       ├── dashboard/page.tsx    # Painel Geral
@@ -114,14 +117,17 @@ A interface segue uma linha de **SaaS moderno com minimalismo orgânico**, prior
 │   │       ├── expiration-alerts/    # Alertas de Validade
 │   │       ├── waste-history/        # Histórico de Descarte
 │   │       ├── analytics/page.tsx    # Relatórios e Análises
-│   │       └── settings/page.tsx     # Configurações e Contas (Admin)
+│   │       └── settings/page.tsx     # Configurações, Planilhas Excel e Contas (Admin)
 │   ├── components/                   # Componentes modulares divididos por domínio e UI
 │   ├── data/
-│   │   └── initial-data.ts           # Conta Admin padrão e preferências neutras (zero mocks)
+│   │   └── initial-data.ts           # Preferências neutras e configuração inicial (zero mocks)
 │   ├── hooks/
-│   │   └── use-despensa.tsx          # Estado global, autenticação, CRUD e persistência
-│   ├── lib/                          # Constantes, formatadores pt-BR e utilitários
-│   └── types/                        # Interfaces TypeScript estritas (auth, product, etc.)
+│   │   ├── use-despensa.tsx          # Estado global, autenticação, CRUD e sync Excel
+│   │   └── use-theme.tsx             # Gerenciamento de tema Claro / Escuro
+│   ├── lib/                          # Constantes, formatadores pt-BR, validadores Zod, ExcelJS e servidor
+│   ├── services/                     # Regras de negócio puras e clientes de persistência/API
+│   └── types/                        # Interfaces TypeScript estritas (auth, product, api, etc.)
+├── tests/                            # Testes automatizados de domínio, smoke e E2E (Playwright)
 ├── package.json
 ├── tailwind.config.ts
 ├── tsconfig.json
@@ -185,7 +191,7 @@ Acesse no seu navegador:
 http://localhost:3000
 ```
 
-Você será redirecionado automaticamente para `http://localhost:3000/login`. Utilize as credenciais da seção abaixo para acessar o painel.
+Você será redirecionado automaticamente para `http://localhost:3000/login`. Para entrar no painel, solicite as credenciais de acesso aos **Colaboradores** do projeto (veja a seção [Acesso Inicial e Controle de Permissões (RBAC)](#8-acesso-inicial-e-controle-de-permissões-rbac)).
 
 ### Comandos Úteis de Desenvolvimento e Validação
 
@@ -194,30 +200,31 @@ Você será redirecionado automaticamente para `http://localhost:3000/login`. Ut
 | `npm run dev` | Inicia o servidor local com recarregamento automático (Hot Reload) na porta `3000`. |
 | `npx tsc --noEmit` | Verifica toda a tipagem TypeScript do projeto sem gerar arquivos de build. |
 | `npm run lint` | Executa a análise estática de código com ESLint (`eslint-config-next`). |
+| `npm test` | Executa a suíte de testes automatizados de domínio, RBAC, sessão e planilhas Excel. |
 | `npm run build` | Compila a aplicação otimizada para produção (mesmo processo usado pela Vercel). |
 | `npm run start` | Sobe a versão compilada de produção localmente (rode `npm run build` antes). |
+| `npm run test:e2e` | Executa a auditoria visual e funcional de ponta a ponta com Playwright. |
 
 ---
 
 ## 8. Acesso Inicial e Controle de Permissões (RBAC)
 
-A aplicação exige autenticação antes de exibir qualquer tela interna.
+A aplicação exige autenticação antes de exibir qualquer tela interna. A sessão fica vinculada à aba atual do navegador (`sessionStorage`), portanto abrir o sistema em uma nova aba ou reabrir o navegador solicita login novamente em `/login`.
 
-### Conta de Administrador Padrão
+### Como Obter Acesso
 
-- **E-mail / Login:** `despensa.adm.local.com`
-- **Senha:** `despensalocalnetwork092`
+> **Credenciais restritas:** Por segurança e organização do projeto, as credenciais de login não são divulgadas publicamente neste repositório. **Para obter seu acesso (conta de Administrador ou Usuário), é necessário solicitar diretamente aos Colaboradores do projeto.**
 
 ### Níveis de Acesso
 
 1. **Administrador (`admin`):**
    - Possui acesso completo a todas as páginas operacionais.
    - Visualiza em **Configurações (`/settings`)** a seção exclusiva **"Gerenciamento de Contas de Usuários"**, podendo criar novas contas (nome, login/e-mail e senha) e revogar acessos existentes.
-   - No roteiro de Excel (Bloco 3), terá acesso exclusivo ao download e gestão da planilha isolada de credenciais (`despensa-contas.xlsx`).
+   - Possui acesso exclusivo ao download e importação da planilha isolada de credenciais (`despensa-contas.xlsx`).
 2. **Usuário Padrão (`user`):**
    - Conta criada exclusivamente pelo Administrador em **Configurações**.
-   - Compartilha o mesmo estoque e utiliza todas as funções de controle de produtos, listas de compras, alertas, descartes e relatórios.
-   - Não visualiza nem pode alterar o gerenciamento de contas de acesso.
+   - Compartilha o mesmo estoque e utiliza todas as funções de controle de produtos, listas de compras, alertas, descartes, relatórios e exportação da planilha de dados (`despensa-dados.xlsx`).
+   - Não visualiza nem pode alterar o gerenciamento de contas de acesso ou baixar a planilha de credenciais.
 
 > **Atenção:** Por regra de segurança do projeto, a tela `/login` não possui opção pública de cadastro de novas contas.
 
@@ -241,7 +248,7 @@ O **Despensa+** utiliza **duas planilhas Excel (`.xlsx`) isoladas** como banco d
 
 ---
 
-## 10. Como Fazer Deploy na Vercel (com Planilhas na Nuvem)
+## 10. Como Fazer Deploy na Vercel
 
 1. **Suba o projeto para um repositório no GitHub** (o `.gitignore` já protege `/database/` e `.env*.local`):
    ```bash
@@ -263,21 +270,18 @@ O **Despensa+** utiliza **duas planilhas Excel (`.xlsx`) isoladas** como banco d
    - Em **Deployments**, clique nos três pontos (`...`) do último deploy e escolha **Redeploy**.
 5. **Verifique:**
    - Acesse `https://SEU-PROJETO.vercel.app/api/health` e confirme `"mode": "vercel-blob"`.
-   - Entre como Admin (`despensa.adm.local.com` / `despensalocalnetwork092`), abra **Configurações (`/settings`)** e confira o selo verde **Nuvem Vercel Blob (.xlsx)** junto aos botões de download de `despensa-dados.xlsx` e `despensa-contas.xlsx`.
+   - Entre com a conta de Administrador *(solicite as credenciais aos Colaboradores do projeto)*, abra **Configurações (`/settings`)** e confira o selo verde **Nuvem Vercel Blob (.xlsx)** junto aos botões de download de `despensa-dados.xlsx` e `despensa-contas.xlsx`.
 
 ---
 
-## 11. Documentação de Engenharia e Próximos Passos
+## 11. Documentação de Engenharia
 
-Toda a documentação técnica para manutenção e evolução com agentes de IA está concentrada na pasta [`docs/`](docs/):
+Toda a documentação técnica para manutenção e evolução do projeto está concentrada na pasta [`docs/`](docs/):
 
 - [`docs/AGENTS.md`](docs/AGENTS.md) — Diretrizes obrigatórias de arquitetura, design system, RBAC e qualidade.
 - [`docs/SKILL.md`](docs/SKILL.md) — Guia prático de desenvolvimento, estrutura de código e checklist de validação.
-- [`docs/PROXIMOS_PASSOS.md`](docs/PROXIMOS_PASSOS.md) — **Roteiro oficial com 12 passos sequenciais** divididos em:
-  - **Bloco 1 — Frontend (Passos 1 a 3):** Remoção do menu de Administrador do canto superior direito, botão Light/Dark Mode e animações suaves em toda a interface.
-  - **Bloco 2 — Back-end (Passos 4 a 6):** Organização e auditoria da camada de serviços, base de API Routes (Local + Vercel) e Sino de Notificações 100% dinâmico.
-  - **Bloco 3 — Banco de Dados Excel & Vercel (Passos 7 a 10):** Motor `exceljs` com duas planilhas isoladas (`despensa-dados.xlsx` e `despensa-contas.xlsx`), persistência híbrida local/serverless, sincronização automática em todo CRUD e botões de download/importação na interface.
-  - **Bloco 4 — Validação Final & Deploy (Passos 11 e 12):** Auditoria completa de responsividade/Dark Mode/RBAC e checklist final de produção na Vercel.
+- [`docs/PROXIMOS_PASSOS.md`](docs/PROXIMOS_PASSOS.md) — Roteiro oficial com os **12 passos concluídos** divididos em Frontend, Back-end, Banco de Dados Excel + Vercel Blob e Validação Final.
+- [`docs/VALIDACAO_FINAL.md`](docs/VALIDACAO_FINAL.md) — Registro de testes, auditoria visual/responsiva e checklist de produção.
 
 ---
 
@@ -299,25 +303,19 @@ Toda a documentação técnica para manutenção e evolução com agentes de IA 
 - **Ainda aparecem itens antigos salvos no navegador:**
   O sistema já realiza migração automática limpando itens fictícios antigos da chave v1. Se quiser zerar tudo manualmente a qualquer momento, use o botão **Limpar Produtos, Listas e Descartes** em **Configurações (`/settings`)**.
 
-## 13. Validação técnica final (Bloco 4)
+---
 
-A revisão mobile inclui correções de modais, controles de toque, contraste
-dos temas e área segura da navegação inferior. As fontes são locais, sem
-downloads externos no build.
+## 13. Validação Técnica e Testes
 
-- `npm test`: cinco testes de estoque, notificações, contas, armazenamento
-  no navegador e planilhas (Node.js 22.15+; recomendado Node 24).
-- `node --test tests/production-smoke.test.mjs`: verifica o servidor de produção
-  iniciado com `VERCEL=1`, as rotas e importação/exportação Excel sem escrita em disco.
-- Consulte [Validação final](docs/VALIDACAO_FINAL.md) para o roteiro, resultados,
-  pendências visuais e checklist de deploy.
+A revisão mobile inclui correções de modais, controles de toque, contraste dos temas claro/escuro e área segura da navegação inferior. As fontes são empacotadas localmente em `src/app/fonts/`, sem downloads externos no build.
 
-**Escopo de demonstração:** na Vercel os dados persistem por navegador.
-A autenticação e os papéis atuais são locais e não constituem autenticação
-segura de servidor. Não utilize senhas reais ou reutilizadas nem dados
-confidenciais nessa versão. A auditoria visual e funcional do protótipo foi concluída em Chromium, nas resoluções de 320, 768, 1280 e 1920 px e nos dois temas.
+- `npm test`: seis testes automatizados cobrindo estoque, notificações, RBAC de contas, persistência local, sessão por aba (`sessionStorage`) e planilhas Excel (Node.js 22.15+).
+- `node --test tests/production-smoke.test.mjs`: verifica o servidor de produção iniciado com `VERCEL=1`, as rotas principais e a importação/exportação Excel sem escrita em disco.
+- Consulte [`docs/VALIDACAO_FINAL.md`](docs/VALIDACAO_FINAL.md) para o roteiro completo, evidências e checklist de deploy.
 
-### Testes de interface
+**Escopo de demonstração:** na Vercel, os dados são sincronizados na nuvem via Vercel Blob quando há um Blob Store conectado (ou mantidos por navegador como fallback quando sem Blob Store). A autenticação e os papéis atuais são gerenciados pela camada de aplicação do protótipo; não utilize senhas reais ou reutilizadas de outros serviços. A auditoria visual e funcional foi concluída em Chromium nas resoluções de 320, 768, 1280 e 1920 px nos modos claro e escuro.
+
+### Testes de Interface (E2E)
 
 Com o build executado e o servidor em modo `VERCEL=1`:
 
@@ -326,7 +324,4 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-A suíte verifica 64 combinações de página/resolução/tema e dois fluxos
-completos de ponta a ponta (320 e 1920 px). Os testes usam contextos isolados,
-não modificam as planilhas locais e geram capturas em `test-results/`
-(ignorado pelo Git).
+A suíte verifica 64 combinações de página/resolução/tema e dois fluxos completos de ponta a ponta (320 e 1920 px). Os testes usam contextos isolados, não modificam as planilhas locais e geram capturas em `test-results/` (ignorado pelo Git).
