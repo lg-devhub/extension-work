@@ -29,6 +29,7 @@ export const GET = withApiHandler(() => {
     mode: info.mode,
     persistence: {
       diskWritable: info.diskWritable,
+      cloudBlobConfigured: info.cloudBlobConfigured,
       // Caminho relativo apenas: nunca expõe a estrutura de diretórios do servidor.
       databaseDirectory: info.diskWritable ? `${DATABASE_DIRECTORY_NAME}/` : null,
       databaseDirectoryExists: info.diskWritable ? databaseDirectoryExists() : false,

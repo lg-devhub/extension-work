@@ -155,6 +155,7 @@ interface DespensaContextValue {
   exportAccountsExcel: () => Promise<ActionResult>;
   importDataExcel: (file: File) => Promise<ActionResult>;
   importAccountsExcel: (file: File) => Promise<ActionResult>;
+  refreshFromDatabase: () => Promise<ActionResult>;
   dismissToast: (id: string) => void;
   pushToast: (toast: Omit<ToastFeedback, "id">) => void;
 }
@@ -257,11 +258,15 @@ export function DespensaProvider({ children }: { children: React.ReactNode }) {
 
       if (cancelled) return;
 
-      const serverIsLocalDisk =
-        (dataRes.success && dataRes.data.mode === "local-disk") ||
-        (accountsRes.success && accountsRes.data.mode === "local-disk");
+      const serverMode =
+        (dataRes.success ? dataRes.data.mode : null) ??
+        (accountsRes.success ? accountsRes.data.mode : null) ??
+        "vercel-serverless";
 
-      if (!serverIsLocalDisk) {
+      const hasServerPersistence =
+        serverMode === "local-disk" || serverMode === "vercel-blob";
+
+      if (!hasServerPersistence) {
         setStorageMode("browser-vercel");
         lastSyncedDataJsonRef.current = serializeDataSnapshot(dataRef.current);
         lastSyncedAccountsJsonRef.current = serializeAccounts(dataRef.current.userAccounts);
@@ -272,7 +277,7 @@ export function DespensaProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      setStorageMode("local-excel");
+      setStorageMode(serverMode === "vercel-blob" ? "vercel-blob" : "local-excel");
 
       const hadConcurrentEdit = localMutationCountRef.current !== mutationCountAtStart;
       let nextState = dataRef.current;
@@ -386,7 +391,7 @@ export function DespensaProvider({ children }: { children: React.ReactNode }) {
     const serialized = serializeDataSnapshot(data);
     if (serialized === lastSyncedDataJsonRef.current) return;
 
-    if (storageMode !== "local-excel") {
+    if (storageMode !== "local-excel" && storageMode !== "vercel-blob") {
       lastSyncedDataJsonRef.current = serialized;
       setSyncStatus("synced");
       setLastSyncedAt(new Date().toISOString());
@@ -436,7 +441,7 @@ export function DespensaProvider({ children }: { children: React.ReactNode }) {
     const serialized = serializeAccounts(data.userAccounts);
     if (serialized === lastSyncedAccountsJsonRef.current) return;
 
-    if (storageMode !== "local-excel") {
+    if (storageMode !== "local-excel" && storageMode !== "vercel-blob") {
       lastSyncedAccountsJsonRef.current = serialized;
       setSyncStatus("synced");
       setLastSyncedAt(new Date().toISOString());
@@ -1222,6 +1227,87 @@ export function DespensaProvider({ children }: { children: React.ReactNode }) {
     [commitSession, pushToast, reportError]
   );
 
+  const refreshFromDatabase = useCallback(async (): Promise<ActionResult> => {
+    setSyncStatus("syncing");
+    const [dataRes, accountsRes] = await Promise.all([
+      excelClient.fetchLocalDataDatabase(),
+      excelClient.fetchLocalAccountsDatabase(),
+    ]);
+
+    if (!dataRes.success && !accountsRes.success) {
+      const errMsg = dataRes.error || "Não foi possível atualizar as planilhas do servidor.";
+      setSyncStatus("error");
+      setSyncError(errMsg);
+      return { success: false, error: errMsg };
+    }
+
+    const serverMode =
+      (dataRes.success ? dataRes.data.mode : null) ??
+      (accountsRes.success ? accountsRes.data.mode : null) ??
+      "vercel-serverless";
+
+    if (serverMode === "vercel-blob") {
+      setStorageMode("vercel-blob");
+    } else if (serverMode === "local-disk") {
+      setStorageMode("local-excel");
+    } else {
+      setStorageMode("browser-vercel");
+      setSyncStatus("synced");
+      setSyncError(null);
+      return { success: true };
+    }
+
+    let nextState = dataRef.current;
+    let changed = false;
+    let latestUpdatedAt: string | null = null;
+
+    if (accountsRes.success && accountsRes.data.exists && accountsRes.data.userAccounts) {
+      nextState = {
+        ...nextState,
+        userAccounts: authService.ensureAdminAccount(accountsRes.data.userAccounts),
+      };
+      changed = true;
+      latestUpdatedAt = accountsRes.data.updatedAt ?? latestUpdatedAt;
+    }
+
+    if (dataRes.success && dataRes.data.exists && dataRes.data.snapshot) {
+      const snap = dataRes.data.snapshot;
+      nextState = {
+        ...nextState,
+        products: snap.products,
+        shoppingLists: snap.shoppingLists,
+        wasteRecords: snap.wasteRecords,
+        activities: snap.activities,
+        preferences: snap.preferences,
+        notificationState: snap.notificationState ?? EMPTY_NOTIFICATION_STATE,
+      };
+      changed = true;
+      latestUpdatedAt = dataRes.data.updatedAt ?? latestUpdatedAt;
+    }
+
+    if (changed) {
+      const resolvedSession = authService.resolveSession(
+        sessionRef.current,
+        nextState.userAccounts
+      );
+      nextState = {
+        ...nextState,
+        preferences: withSessionProfile(nextState.preferences, resolvedSession),
+      };
+      lastSyncedDataJsonRef.current = serializeDataSnapshot(nextState);
+      lastSyncedAccountsJsonRef.current = serializeAccounts(nextState.userAccounts);
+      dataRef.current = nextState;
+      setData(nextState);
+      savePersistedState(nextState);
+      commitSession(resolvedSession);
+    }
+
+    setSyncStatus("synced");
+    setLastSyncedAt(latestUpdatedAt ?? new Date().toISOString());
+    setSyncError(null);
+    return { success: true };
+  }, [commitSession]);
+
   // ------------------------------------------------------------------ Metrics
   const metrics = useMemo<DespensaMetrics>(() => {
     const alertDays = data.preferences.alertDaysBeforeExpiration || 7;
@@ -1291,6 +1377,7 @@ export function DespensaProvider({ children }: { children: React.ReactNode }) {
       exportAccountsExcel,
       importDataExcel,
       importAccountsExcel,
+      refreshFromDatabase,
       dismissToast,
       pushToast,
     }),
@@ -1337,6 +1424,7 @@ export function DespensaProvider({ children }: { children: React.ReactNode }) {
       exportAccountsExcel,
       importDataExcel,
       importAccountsExcel,
+      refreshFromDatabase,
       dismissToast,
       pushToast,
     ]

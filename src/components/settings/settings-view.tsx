@@ -604,7 +604,9 @@ export function SettingsView() {
                 <span className="text-text-secondary">Banco de Dados:</span>
                 <span className="font-semibold text-success inline-flex items-center gap-1">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  {storageMode === "local-excel"
+                  {storageMode === "vercel-blob"
+                    ? "Vercel Blob (.xlsx na Nuvem)"
+                    : storageMode === "local-excel"
                     ? "Excel Local + Navegador"
                     : "Navegador + Download .xlsx"}
                 </span>

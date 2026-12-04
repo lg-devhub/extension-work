@@ -18,7 +18,8 @@ import { cn } from "@/lib/utils";
 
 export function LoginView() {
   const router = useRouter();
-  const { login, currentSession, isHydrated } = useDespensa();
+  const { login, refreshFromDatabase, storageMode, currentSession, isHydrated } =
+    useDespensa();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -45,8 +46,13 @@ export function LoginView() {
 
     setIsSubmitting(true);
 
-    window.setTimeout(() => {
-      const result = login(email, password);
+    window.setTimeout(async () => {
+      let result = login(email, password);
+      if (!result.success && storageMode !== "browser-vercel") {
+        // Rebusca contas atualizadas (ex.: recém-criadas pelo Admin na nuvem Vercel Blob)
+        await refreshFromDatabase();
+        result = login(email, password);
+      }
       if (!result.success) {
         setIsSubmitting(false);
         setErrorMessage(
@@ -56,7 +62,7 @@ export function LoginView() {
         return;
       }
       router.replace("/dashboard");
-    }, 420);
+    }, 320);
   };
 
   return (

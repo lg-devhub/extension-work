@@ -33,7 +33,7 @@ Este documento define o contexto arquitetural, padrões visuais, regras de negó
 - **Ícones:** `lucide-react`.
 - **Gráficos:** `recharts` (sempre renderizados dentro de contêineres com altura fixa após hidratação `isHydrated`, alimentados exclusivamente por dados reais).
 - **Formulários e Validação:** `react-hook-form` + `zod` + `@hookform/resolvers/zod`.
-- **Planilhas Excel (Bloco 3 — concluído):** `exceljs` (`serverExternalPackages: ["exceljs"]` em `next.config.mjs`) para geração, leitura, validação Zod e sincronização híbrida de planilhas `.xlsx` tanto localmente (`database/*.xlsx`) quanto no deploy da Vercel.
+- **Planilhas Excel + Nuvem Vercel Blob:** `exceljs` (`serverExternalPackages: ["exceljs"]` em `next.config.mjs`) + `@vercel/blob` para geração, leitura, validação Zod e sincronização das duas planilhas `.xlsx` na nuvem da Vercel (store privado via `BLOB_READ_WRITE_TOKEN`), localmente em `database/*.xlsx` e com fallback seguro no navegador.
 
 ---
 
@@ -107,7 +107,7 @@ Mantenha a estética de **SaaS moderno com minimalismo orgânico**. Evite gradie
 - `src/lib/id.ts`: `generateId(prefix)` (UUID) — obrigatório para qualquer novo registro (nunca `Date.now()` puro).
 - `src/lib/notifications-engine.ts`: Motor puro que deriva as notificações do estado real.
 - `src/lib/excel/`: `schema.ts` (nomes de abas, colunas e schemas Zod das APIs Excel), `workbook-builder.ts` (gera `despensa-dados.xlsx` e `despensa-contas.xlsx` estilizados) e `workbook-parser.ts` (lê e valida ambas as planilhas).
-- `src/lib/server/` (somente servidor): `runtime.ts` (detecção `local-disk` × `vercel-serverless`, caminhos seguros em `database/`), `api-response.ts` (respostas JSON padronizadas e `withApiHandler`) e `excel-disk-store.ts` (leitura e escrita atômica com fila por arquivo em `database/*.xlsx`).
+- `src/lib/server/` (somente servidor): `runtime.ts` (detecção `vercel-blob` × `local-disk` × `vercel-serverless`), `api-response.ts` (respostas JSON padronizadas e `withApiHandler`), `excel-blob-store.ts` (leitura/escrita das duas planilhas `.xlsx` em Vercel Blob privado) e `excel-disk-store.ts` (roteamento automático entre Vercel Blob, disco local atômico em `database/*.xlsx` e fallback serverless).
 - `src/app/api/`:
   - `health/route.ts`: `GET/HEAD /api/health` (status, modo de operação e timestamp).
   - `database/data/route.ts`: `GET/PUT /api/database/data` (lê/atualiza `database/despensa-dados.xlsx` localmente; fallback seguro na Vercel).

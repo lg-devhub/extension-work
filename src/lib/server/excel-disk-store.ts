@@ -1,11 +1,10 @@
 /**
- * Persistência atômica das planilhas `.xlsx` em disco local (`database/`).
+ * Persistência das duas planilhas `.xlsx` isoladas (somente servidor).
  *
- * - Em ambiente local (`canWriteToDisk() === true`): lê e escreve os arquivos
- *   `database/despensa-dados.xlsx` e `database/despensa-contas.xlsx` com fila
- *   por arquivo e escrita atômica (arquivo temporário + rename).
- * - Na Vercel (`process.env.VERCEL === "1"`): nunca acessa o sistema de
- *   arquivos para escrita, evitando erros `EROFS` e retornando modo serverless.
+ * Roteia automaticamente conforme o ambiente:
+ * 1. `vercel-blob`       → Vercel Blob (`despensa-mais/despensa-dados.xlsx` e `despensa-contas.xlsx`)
+ * 2. `local-disk`        → disco local atômico (`database/despensa-dados.xlsx` e `despensa-contas.xlsx`)
+ * 3. `vercel-serverless` → sem escrita em disco (evita `EROFS`; app opera via navegador + download/import)
  */
 import { randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
@@ -19,10 +18,15 @@ import {
   parseDataWorkbookBuffer,
 } from "@/lib/excel/workbook-parser";
 import {
+  readBlobWorkbookBuffer,
+  writeBlobWorkbookBuffer,
+} from "@/lib/server/excel-blob-store";
+import {
   canWriteToDisk,
   DATABASE_FILES,
   ensureDatabaseDirectory,
   getStorageMode,
+  isVercelBlobConfigured,
   resolveDatabaseFile,
   type DatabaseFileKey,
 } from "@/lib/server/runtime";
@@ -58,8 +62,6 @@ async function writeBufferAtomically(targetPath: string, buffer: Buffer): Promis
     try {
       await rename(tempPath, targetPath);
     } catch (renameErr) {
-      // No Windows, rename pode falhar momentaneamente se o Excel estiver lendo o arquivo.
-      // Fallback seguro: grava diretamente e remove o temporário.
       const code =
         renameErr && typeof renameErr === "object" && "code" in renameErr
           ? String((renameErr as { code?: unknown }).code)
@@ -80,6 +82,29 @@ async function writeBufferAtomically(targetPath: string, buffer: Buffer): Promis
 export async function readLocalDataWorkbook(): Promise<DatabaseReadDataResult> {
   const mode = getStorageMode();
   const fileName = DATABASE_FILES.data;
+
+  if (isVercelBlobConfigured()) {
+    const cloud = await readBlobWorkbookBuffer("data");
+    if (!cloud) {
+      return {
+        mode,
+        exists: false,
+        fileName,
+        snapshot: null,
+        updatedAt: null,
+        warnings: [],
+      };
+    }
+    const parsed = await parseDataWorkbookBuffer(cloud.buffer);
+    return {
+      mode,
+      exists: true,
+      fileName,
+      snapshot: parsed.snapshot,
+      updatedAt: cloud.updatedAt,
+      warnings: parsed.warnings,
+    };
+  }
 
   if (!canWriteToDisk()) {
     return {
@@ -122,14 +147,28 @@ export async function writeLocalDataWorkbook(
 ): Promise<DatabaseWriteResult> {
   const mode = getStorageMode();
   const fileName = DATABASE_FILES.data;
-  const updatedAt = new Date().toISOString();
+
+  if (isVercelBlobConfigured()) {
+    return enqueueWrite("data", async () => {
+      const buffer = await buildDataWorkbookBuffer(snapshot);
+      const { updatedAt } = await writeBlobWorkbookBuffer("data", buffer);
+      return {
+        mode,
+        persistedToDisk: false,
+        persistedToCloud: true,
+        fileName,
+        updatedAt,
+      };
+    });
+  }
 
   if (!canWriteToDisk()) {
     return {
       mode,
       persistedToDisk: false,
+      persistedToCloud: false,
       fileName,
-      updatedAt,
+      updatedAt: new Date().toISOString(),
     };
   }
 
@@ -141,6 +180,7 @@ export async function writeLocalDataWorkbook(
     return {
       mode,
       persistedToDisk: true,
+      persistedToCloud: false,
       fileName,
       updatedAt: new Date().toISOString(),
     };
@@ -150,6 +190,29 @@ export async function writeLocalDataWorkbook(
 export async function readLocalAccountsWorkbook(): Promise<DatabaseReadAccountsResult> {
   const mode = getStorageMode();
   const fileName = DATABASE_FILES.accounts;
+
+  if (isVercelBlobConfigured()) {
+    const cloud = await readBlobWorkbookBuffer("accounts");
+    if (!cloud) {
+      return {
+        mode,
+        exists: false,
+        fileName,
+        userAccounts: null,
+        updatedAt: null,
+        warnings: [],
+      };
+    }
+    const parsed = await parseAccountsWorkbookBuffer(cloud.buffer);
+    return {
+      mode,
+      exists: true,
+      fileName,
+      userAccounts: parsed.userAccounts,
+      updatedAt: cloud.updatedAt,
+      warnings: parsed.warnings,
+    };
+  }
 
   if (!canWriteToDisk()) {
     return {
@@ -192,14 +255,29 @@ export async function writeLocalAccountsWorkbook(
 ): Promise<DatabaseWriteResult> {
   const mode = getStorageMode();
   const fileName = DATABASE_FILES.accounts;
-  const updatedAt = new Date().toISOString();
+
+  if (isVercelBlobConfigured()) {
+    return enqueueWrite("accounts", async () => {
+      const safeAccounts = ensureAdminAccount(accounts);
+      const buffer = await buildAccountsWorkbookBuffer(safeAccounts);
+      const { updatedAt } = await writeBlobWorkbookBuffer("accounts", buffer);
+      return {
+        mode,
+        persistedToDisk: false,
+        persistedToCloud: true,
+        fileName,
+        updatedAt,
+      };
+    });
+  }
 
   if (!canWriteToDisk()) {
     return {
       mode,
       persistedToDisk: false,
+      persistedToCloud: false,
       fileName,
-      updatedAt,
+      updatedAt: new Date().toISOString(),
     };
   }
 
@@ -212,6 +290,7 @@ export async function writeLocalAccountsWorkbook(
     return {
       mode,
       persistedToDisk: true,
+      persistedToCloud: false,
       fileName,
       updatedAt: new Date().toISOString(),
     };

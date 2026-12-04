@@ -11,6 +11,7 @@ import {
   HardDrive,
   KeyRound,
   Loader2,
+  RefreshCw,
   ShieldCheck,
   Upload,
 } from "lucide-react";
@@ -57,10 +58,13 @@ export function ExcelDatabaseSection() {
     exportAccountsExcel,
     importDataExcel,
     importAccountsExcel,
+    refreshFromDatabase,
+    pushToast,
   } = useDespensa();
 
   const isAdmin = currentSession?.role === "admin";
   const isLocalExcel = storageMode === "local-excel";
+  const isVercelBlob = storageMode === "vercel-blob";
   const standardUsersCount = userAccounts.filter((acc) => acc.role === "user").length;
 
   const dataFileInputRef = useRef<HTMLInputElement | null>(null);
@@ -70,9 +74,28 @@ export function ExcelDatabaseSection() {
   const [isExportingAccounts, setIsExportingAccounts] = useState(false);
   const [isImportingData, setIsImportingData] = useState(false);
   const [isImportingAccounts, setIsImportingAccounts] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const [pendingDataFile, setPendingDataFile] = useState<File | null>(null);
   const [pendingAccountsFile, setPendingAccountsFile] = useState<File | null>(null);
+
+  const handleRefreshFromCloud = async () => {
+    setIsRefreshing(true);
+    try {
+      const res = await refreshFromDatabase();
+      if (res.success) {
+        pushToast({
+          title: "Planilhas atualizadas",
+          description: isVercelBlob
+            ? "Os dados mais recentes da nuvem (Vercel Blob) foram carregados."
+            : "Os dados mais recentes do disco local foram carregados.",
+          variant: "success",
+        });
+      }
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
 
   const handleExportData = async () => {
     setIsExportingData(true);
@@ -142,8 +165,13 @@ export function ExcelDatabaseSection() {
               <h2 className="font-heading text-section-title font-bold text-text-primary">
                 Banco de Dados em Excel (.xlsx)
               </h2>
-              <Badge variant={isLocalExcel ? "success" : "info"}>
-                {isLocalExcel ? (
+              <Badge variant={isLocalExcel || isVercelBlob ? "success" : "info"}>
+                {isVercelBlob ? (
+                  <>
+                    <Cloud className="h-3 w-3" />
+                    Nuvem Vercel Blob (.xlsx)
+                  </>
+                ) : isLocalExcel ? (
                   <>
                     <HardDrive className="h-3 w-3" />
                     Excel Local + Navegador
@@ -157,14 +185,31 @@ export function ExcelDatabaseSection() {
               </Badge>
             </div>
             <p className="mt-0.5 text-caption text-text-secondary">
-              {isLocalExcel
+              {isVercelBlob
+                ? "As duas planilhas (.xlsx) ficam salvas e sincronizadas automaticamente na nuvem (Vercel Blob), compartilhadas entre todos os dispositivos e contas."
+                : isLocalExcel
                 ? "Todas as alterações em itens, setores, listas, descartes e contas atualizam automaticamente os arquivos .xlsx locais em database/ e ficam prontas para download."
-                : "Os dados ficam sincronizados em tempo real no navegador. Baixe as planilhas .xlsx sempre que quiser e importe em qualquer dispositivo para restaurar."}
+                : "Os dados ficam sincronizados em tempo real no navegador. Baixe as planilhas .xlsx sempre que quiser ou conecte um Vercel Blob Store para sincronizar entre dispositivos."}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0 text-caption">
+        <div className="flex flex-wrap items-center gap-2 shrink-0 text-caption">
+          {isVercelBlob || isLocalExcel ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={isRefreshing || syncStatus === "syncing"}
+              onClick={handleRefreshFromCloud}
+            >
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`}
+              />
+              {isVercelBlob ? "Atualizar da Nuvem" : "Recarregar Disco"}
+            </Button>
+          ) : null}
+
           {syncStatus === "syncing" ? (
             <span className="inline-flex items-center gap-1.5 rounded border border-border bg-surface-secondary px-2.5 py-1 font-medium text-text-secondary">
               <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />

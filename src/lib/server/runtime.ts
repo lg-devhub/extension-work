@@ -1,13 +1,13 @@
 /**
  * Detecção do ambiente de execução do back-end (somente servidor).
  *
- * - Local (`npm run dev` / `npm run start`): persistência em disco permitida
- *   em `<raiz do projeto>/database/`.
- * - Vercel (`process.env.VERCEL === "1"`): sistema de arquivos somente leitura;
- *   qualquer escrita em disco é bloqueada para evitar erros `EROFS`.
- *
- * As variáveis são lidas a cada chamada (não em tempo de import) para que
- * testes e `VERCEL=1 npm run start` reflitam o ambiente corretamente.
+ * Ordem de prioridade do banco de dados em planilhas `.xlsx`:
+ * 1. `vercel-blob` — quando `BLOB_READ_WRITE_TOKEN` (ou OIDC + `BLOB_STORE_ID`)
+ *    está configurado: lê/escreve as duas planilhas reais no Vercel Blob.
+ * 2. `local-disk` — ambiente local (`VERCEL !== "1"`): lê/escreve em
+ *    `<raiz do projeto>/database/`.
+ * 3. `vercel-serverless` — na Vercel sem Blob configurado: modo somente leitura
+ *    em disco (bloqueia escrita para evitar `EROFS`; app usa navegador + download/import).
  */
 import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
@@ -37,7 +37,17 @@ export function isVercelServerless(): boolean {
   return process.env.VERCEL === "1";
 }
 
+export function isVercelBlobConfigured(): boolean {
+  if (Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim())) {
+    return true;
+  }
+  return Boolean(
+    process.env.VERCEL_OIDC_TOKEN?.trim() && process.env.BLOB_STORE_ID?.trim()
+  );
+}
+
 export function getStorageMode(): StorageMode {
+  if (isVercelBlobConfigured()) return "vercel-blob";
   return isVercelServerless() ? "vercel-serverless" : "local-disk";
 }
 
@@ -85,6 +95,7 @@ export function getRuntimeInfo() {
   return {
     mode,
     diskWritable: canWriteToDisk(),
+    cloudBlobConfigured: isVercelBlobConfigured(),
     environment: process.env.NODE_ENV ?? "development",
     region: process.env.VERCEL_REGION ?? null,
   };

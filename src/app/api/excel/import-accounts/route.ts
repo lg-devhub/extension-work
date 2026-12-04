@@ -70,6 +70,7 @@ export const POST = withApiHandler(async (request) => {
     const data: ExcelImportAccountsResult = {
       mode: writeResult.mode,
       persistedToDisk: writeResult.persistedToDisk,
+      persistedToCloud: writeResult.persistedToCloud,
       userAccounts: parsed.userAccounts,
       summary: parsed.summary,
       warnings: parsed.warnings,

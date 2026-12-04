@@ -61,6 +61,7 @@ export const POST = withApiHandler(async (request) => {
     const data: ExcelImportDataResult = {
       mode: writeResult.mode,
       persistedToDisk: writeResult.persistedToDisk,
+      persistedToCloud: writeResult.persistedToCloud,
       snapshot: parsed.snapshot,
       summary: parsed.summary,
       warnings: parsed.warnings,

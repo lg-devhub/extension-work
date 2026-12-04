@@ -85,10 +85,11 @@ src/
       schema.ts                   # Abas, colunas, constantes e schemas Zod das rotas Excel
       workbook-builder.ts         # Gera despensa-dados.xlsx (7 abas) e despensa-contas.xlsx estilizados
       workbook-parser.ts          # Lê e valida .xlsx de dados e contas via Zod
-    server/                       # SOMENTE SERVIDOR (node:fs) — nunca importar no cliente
-      runtime.ts                  # isVercelServerless, getStorageMode, resolveDatabaseFile, assertDiskWritable
+    server/                       # SOMENTE SERVIDOR (node:fs / @vercel/blob) — nunca importar no cliente
+      runtime.ts                  # isVercelBlobConfigured, isVercelServerless, getStorageMode, resolveDatabaseFile
       api-response.ts             # ok(), error(), ApiError, withApiHandler, parseJsonBody
-      excel-disk-store.ts         # Leitura/escrita atômica com fila em database/*.xlsx (guardada por canWriteToDisk)
+      excel-blob-store.ts         # Leitura/escrita privada no Vercel Blob (despensa-mais/*.xlsx)
+      excel-disk-store.ts         # Roteamento automático Vercel Blob → database/*.xlsx local → fallback serverless
   data/
     initial-data.ts               # Apenas DEFAULT_ADMIN_ACCOUNT e INITIAL_USER_PREFERENCES (zero mocks)
   types/

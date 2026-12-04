@@ -68,6 +68,7 @@ O **Despensa+** nasceu no âmbito de extensão universitária da **Faculdade de 
 - **Ícones:** [Lucide React](https://lucide.dev/)
 - **Visualização de Dados:** [Recharts](https://recharts.org/)
 - **Formulários e Validação:** [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/)
+- **Planilhas Excel e Storage na Nuvem:** [ExcelJS](https://github.com/exceljs/exceljs) (`despensa-dados.xlsx` e `despensa-contas.xlsx`) + [`@vercel/blob`](https://vercel.com/docs/storage/vercel-blob) (armazenamento privado na nuvem da Vercel)
 - **Tipografia Otimizada:** Fontes locais (`Manrope` para títulos e `Inter` para interface) via `next/font/local` (licenças SIL OFL incluídas)
 
 ---
@@ -224,29 +225,45 @@ A aplicação exige autenticação antes de exibir qualquer tela interna.
 
 ## 9. Armazenamento de Dados e Planilhas Excel
 
-- **Estado Atual:** Os dados reais cadastrados por você (produtos, listas de compras, descartes, atividades, preferências e contas criadas) são persistidos localmente no navegador (`localStorage`, chave `despensa_mais_state_v2`). Ao abrir pela primeira vez, todos os módulos iniciam vazios prontos para seus próprios registros.
-- **Evolução Planejada — Banco de Dados em Excel Híbrido para Local e Vercel (Ver `docs/PROXIMOS_PASSOS.md` — Passos 7 a 10):**
-  - Serão geradas **duas planilhas Excel (`.xlsx`) isoladas**:
-    1. `despensa-dados.xlsx`: Todos os produtos, setores/resumo, listas de compras, itens de compras, histórico de descarte, atividades e preferências.
-    2. `despensa-contas.xlsx`: Planilha separada e restrita ao Administrador contendo todas as contas do sistema (Administrador + usuários criados).
-  - **Localmente:** As planilhas serão atualizadas automaticamente em disco a cada operação de adicionar, editar ou excluir.
-  - **Online na Vercel:** Como o ambiente serverless da Vercel possui disco somente leitura, o sistema manterá sincronização em tempo real no navegador com **botões de download instantâneo** para ambas as planilhas e **botão de importação `.xlsx`** para restauração/migração de dados.
+O **Despensa+** utiliza **duas planilhas Excel (`.xlsx`) isoladas** como banco de dados:
+1. **`despensa-dados.xlsx` (7 abas):** `Estoque`, `Setores_e_Resumo`, `Listas_de_Compras`, `Itens_Listas_Compras`, `Historico_Descarte`, `Atividades` e `Preferencias`.
+2. **`despensa-contas.xlsx` (1 aba isolada — Exclusivo Administrador):** `Contas_Usuarios` (nome, e-mail/login, senha, perfil e data do Administrador e de todas as contas criadas por ele).
+
+### Modos de Persistência (Detecção Automática)
+
+- **Online na Vercel com Vercel Blob (Recomendado — Compartilhado entre Dispositivos):**
+  - Quando um **Blob Store (Private)** está conectado ao projeto na Vercel (`BLOB_READ_WRITE_TOKEN`), as duas planilhas reais (`despensa-mais/despensa-dados.xlsx` e `despensa-mais/despensa-contas.xlsx`) são salvas e atualizadas automaticamente na nuvem a cada inclusão, edição ou exclusão.
+  - Todos os usuários criados pelo Administrador conseguem acessar de qualquer celular ou PC vendo o mesmo estoque, e os botões em **Configurações (`/settings`)** baixam as planilhas sempre atualizadas.
+- **Rodando Localmente (`npm run dev` / `npm run start`):**
+  - As planilhas são criadas e atualizadas atomicamente em disco na pasta `database/` (protegida no `.gitignore`).
+- **Online na Vercel sem Blob Store (Fallback Automático):**
+  - Caso o Blob Store ainda não tenha sido criado, o sistema opera sem tentar escrever em disco (zero erro `EROFS`), salvando no navegador com botões de download e importação `.xlsx` 100% funcionais.
 
 ---
 
-## 10. Como Fazer Deploy na Vercel
+## 10. Como Fazer Deploy na Vercel (com Planilhas na Nuvem)
 
-O projeto já está estruturado no padrão **Next.js 15 App Router**, compatível nativamente com a [Vercel](https://vercel.com/):
-
-1. Envie o código atualizado para um repositório no **GitHub**, **GitLab** ou **Bitbucket**.
-2. Acesse [vercel.com](https://vercel.com/), faça login e clique em **Add New → Project**.
-3. Selecione o repositório do **Despensa+**.
-4. Mantenha as configurações detectadas automaticamente pela Vercel:
-   - **Framework Preset:** `Next.js`
-   - **Build Command:** `npm run build`
-   - **Install Command:** `npm install`
-   - **Output Directory:** `.next` (padrão)
-5. Clique em **Deploy** e aguarde a conclusão.
+1. **Suba o projeto para um repositório no GitHub** (o `.gitignore` já protege `/database/` e `.env*.local`):
+   ```bash
+   git init
+   git add .
+   git commit -m "Deploy inicial Despensa+"
+   git branch -M main
+   git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+   git push -u origin main
+   ```
+2. **Crie o projeto na Vercel:**
+   - Acesse [vercel.com](https://vercel.com/), clique em **Add New → Project** e importe seu repositório do GitHub.
+   - Mantenha as configurações padrão do **Next.js** (`npm install` / `npm run build`) e clique em **Deploy**.
+3. **Crie o Vercel Blob Store (gratuito no plano Hobby — para salvar as 2 planilhas `.xlsx` na nuvem):**
+   - No painel do projeto na Vercel, abra **Storage → Create Database → Blob**.
+   - Dê um nome ao store (ex.: `despensa-mais-excel`) e escolha acesso **Private** *(recomendado porque `despensa-contas.xlsx` guarda e-mail e senha)*.
+   - Conecte ao projeto: a Vercel adicionará automaticamente `BLOB_READ_WRITE_TOKEN` em **Settings → Environment Variables**.
+4. **Faça Redeploy:**
+   - Em **Deployments**, clique nos três pontos (`...`) do último deploy e escolha **Redeploy**.
+5. **Verifique:**
+   - Acesse `https://SEU-PROJETO.vercel.app/api/health` e confirme `"mode": "vercel-blob"`.
+   - Entre como Admin (`despensa.adm.local.com` / `despensalocalnetwork092`), abra **Configurações (`/settings`)** e confira o selo verde **Nuvem Vercel Blob (.xlsx)** junto aos botões de download de `despensa-dados.xlsx` e `despensa-contas.xlsx`.
 
 ---
 

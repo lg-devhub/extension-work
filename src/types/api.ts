@@ -12,9 +12,9 @@ import type {
   WasteRecord,
 } from "./waste-record";
 
-export type StorageMode = "local-disk" | "vercel-serverless";
+export type StorageMode = "local-disk" | "vercel-blob" | "vercel-serverless";
 
-export type ExcelStorageMode = "local-excel" | "browser-vercel";
+export type ExcelStorageMode = "local-excel" | "vercel-blob" | "browser-vercel";
 
 export type ExcelSyncStatus = "idle" | "syncing" | "synced" | "error";
 
@@ -59,6 +59,7 @@ export interface HealthCheckData {
   mode: StorageMode;
   persistence: {
     diskWritable: boolean;
+    cloudBlobConfigured: boolean;
     databaseDirectory: string | null;
     databaseDirectoryExists: boolean;
   };
@@ -102,6 +103,7 @@ export interface DatabaseReadDataResult {
 export interface DatabaseWriteResult {
   mode: StorageMode;
   persistedToDisk: boolean;
+  persistedToCloud: boolean;
   fileName: string;
   updatedAt: string;
 }
@@ -118,6 +120,7 @@ export interface DatabaseReadAccountsResult {
 export interface ExcelImportDataResult {
   mode: StorageMode;
   persistedToDisk: boolean;
+  persistedToCloud: boolean;
   snapshot: ExcelDataSnapshot;
   summary: DataImportSummary;
   warnings: string[];
@@ -126,6 +129,7 @@ export interface ExcelImportDataResult {
 export interface ExcelImportAccountsResult {
   mode: StorageMode;
   persistedToDisk: boolean;
+  persistedToCloud: boolean;
   userAccounts: SystemUserAccount[];
   summary: AccountsImportSummary;
   warnings: string[];
