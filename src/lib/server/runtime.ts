@@ -41,9 +41,10 @@ export function isVercelBlobConfigured(): boolean {
   if (Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim())) {
     return true;
   }
-  return Boolean(
-    process.env.VERCEL_OIDC_TOKEN?.trim() && process.env.BLOB_STORE_ID?.trim()
-  );
+  const hasStoreId = Boolean(process.env.BLOB_STORE_ID?.trim());
+  if (!hasStoreId) return false;
+  // Na Vercel (VERCEL === "1"), @vercel/blob@2.9+ obtém o token OIDC por requisição via @vercel/oidc.
+  return isVercelServerless() || Boolean(process.env.VERCEL_OIDC_TOKEN?.trim());
 }
 
 export function getStorageMode(): StorageMode {

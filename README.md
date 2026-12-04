@@ -232,7 +232,7 @@ O **Despensa+** utiliza **duas planilhas Excel (`.xlsx`) isoladas** como banco d
 ### Modos de Persistência (Detecção Automática)
 
 - **Online na Vercel com Vercel Blob (Recomendado — Compartilhado entre Dispositivos):**
-  - Quando um **Blob Store (Private)** está conectado ao projeto na Vercel (`BLOB_READ_WRITE_TOKEN`), as duas planilhas reais (`despensa-mais/despensa-dados.xlsx` e `despensa-mais/despensa-contas.xlsx`) são salvas e atualizadas automaticamente na nuvem a cada inclusão, edição ou exclusão.
+  - Quando um **Blob Store (Private)** está conectado ao projeto na Vercel (`BLOB_STORE_ID` com OIDC ou `BLOB_READ_WRITE_TOKEN`), as duas planilhas reais (`despensa-mais/despensa-dados.xlsx` e `despensa-mais/despensa-contas.xlsx`) são salvas e atualizadas automaticamente na nuvem a cada inclusão, edição ou exclusão.
   - Todos os usuários criados pelo Administrador conseguem acessar de qualquer celular ou PC vendo o mesmo estoque, e os botões em **Configurações (`/settings`)** baixam as planilhas sempre atualizadas.
 - **Rodando Localmente (`npm run dev` / `npm run start`):**
   - As planilhas são criadas e atualizadas atomicamente em disco na pasta `database/` (protegida no `.gitignore`).
@@ -258,7 +258,7 @@ O **Despensa+** utiliza **duas planilhas Excel (`.xlsx`) isoladas** como banco d
 3. **Crie o Vercel Blob Store (gratuito no plano Hobby — para salvar as 2 planilhas `.xlsx` na nuvem):**
    - No painel do projeto na Vercel, abra **Storage → Create Database → Blob**.
    - Dê um nome ao store (ex.: `despensa-mais-excel`) e escolha acesso **Private** *(recomendado porque `despensa-contas.xlsx` guarda e-mail e senha)*.
-   - Conecte ao projeto: a Vercel adicionará automaticamente `BLOB_READ_WRITE_TOKEN` em **Settings → Environment Variables**.
+   - Conecte ao projeto: a Vercel adicionará automaticamente `BLOB_STORE_ID` (autenticação OIDC) ou `BLOB_READ_WRITE_TOKEN` em **Settings → Environment Variables**.
 4. **Faça Redeploy:**
    - Em **Deployments**, clique nos três pontos (`...`) do último deploy e escolha **Redeploy**.
 5. **Verifique:**

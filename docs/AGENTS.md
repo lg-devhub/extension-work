@@ -33,7 +33,7 @@ Este documento define o contexto arquitetural, padrões visuais, regras de negó
 - **Ícones:** `lucide-react`.
 - **Gráficos:** `recharts` (sempre renderizados dentro de contêineres com altura fixa após hidratação `isHydrated`, alimentados exclusivamente por dados reais).
 - **Formulários e Validação:** `react-hook-form` + `zod` + `@hookform/resolvers/zod`.
-- **Planilhas Excel + Nuvem Vercel Blob:** `exceljs` (`serverExternalPackages: ["exceljs"]` em `next.config.mjs`) + `@vercel/blob` para geração, leitura, validação Zod e sincronização das duas planilhas `.xlsx` na nuvem da Vercel (store privado via `BLOB_READ_WRITE_TOKEN`), localmente em `database/*.xlsx` e com fallback seguro no navegador.
+- **Planilhas Excel + Nuvem Vercel Blob:** `exceljs` (`serverExternalPackages: ["exceljs"]` em `next.config.mjs`) + `@vercel/blob` para geração, leitura, validação Zod e sincronização das duas planilhas `.xlsx` na nuvem da Vercel (store privado via `BLOB_STORE_ID` + OIDC ou `BLOB_READ_WRITE_TOKEN`), localmente em `database/*.xlsx` e com fallback seguro no navegador.
 
 ---
 
