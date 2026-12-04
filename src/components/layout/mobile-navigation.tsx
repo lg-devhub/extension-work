@@ -5,15 +5,12 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   AlertTriangle,
-  BarChart3,
   LayoutDashboard,
   Leaf,
   LogOut,
   Menu,
   Package,
-  Settings,
   ShoppingCart,
-  Trash2,
   X,
 } from "lucide-react";
 import { useDespensa } from "@/hooks/use-despensa";
@@ -41,7 +38,7 @@ export function MobileNavigation() {
   return (
     <>
       <nav
-        className="fixed bottom-0 inset-x-0 z-30 border-t border-border bg-surface/95 backdrop-blur-sm lg:hidden"
+        className="fixed bottom-0 inset-x-0 z-30 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm lg:hidden"
         aria-label="Navegação inferior móvel"
       >
         <div className="grid grid-cols-5 h-16 max-w-md mx-auto px-1">
@@ -80,8 +77,8 @@ export function MobileNavigation() {
                     )}
                   />
                   {showAlertBadge ? (
-                    <span className="absolute -right-2 -top-1.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-warning px-1 text-[10px] font-bold text-white">
-                      {metrics.expiringSoonCount}
+                    <span className="absolute -right-2 -top-1.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-warning px-1 text-[10px] font-bold text-[#351f00]">
+                      {metrics.expiringSoonCount > 99 ? "99+" : metrics.expiringSoonCount}
                     </span>
                   ) : null}
                 </div>
@@ -126,7 +123,7 @@ export function MobileNavigation() {
             onClick={() => setDrawerOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative z-10 rounded-t-2xl border-t border-border bg-surface p-5 pb-8 shadow-xl max-h-[85vh] overflow-y-auto animate-modal-enter">
+          <div className="relative z-10 rounded-t-2xl border-t border-border bg-surface p-5 shadow-xl max-h-[85dvh] pb-[max(2rem,env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain animate-modal-enter">
             <div className="flex items-center justify-between pb-4 border-b border-border">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-forest text-white">
@@ -176,7 +173,7 @@ export function MobileNavigation() {
                     {item.badgeKey === "expiring" &&
                     metrics.expiringSoonCount > 0 ? (
                       <span className="rounded-sm bg-warning-subtle px-2 py-0.5 text-caption font-semibold text-[#9B6312] dark:text-[#F5C573]">
-                        {metrics.expiringSoonCount} alertas
+                        {metrics.expiringSoonCount > 99 ? "99+" : metrics.expiringSoonCount} alertas
                       </span>
                     ) : null}
                   </Link>
@@ -184,7 +181,7 @@ export function MobileNavigation() {
               })}
             </div>
 
-            <div className="mt-5 pt-4 border-t border-border flex items-center justify-between text-caption text-text-secondary">
+            <div className="mt-5 pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3 break-words text-caption text-text-secondary">
               <span>{currentSession?.name ?? preferences.userName}</span>
               <button
                 type="button"

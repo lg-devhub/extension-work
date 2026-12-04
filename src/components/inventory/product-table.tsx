@@ -200,7 +200,7 @@ export function ProductTable({
 
           return (
             <div key={product.id} className="p-4 space-y-3">
-              <div className="flex items-start justify-between gap-2">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => onViewDetails(product)}
@@ -223,7 +223,7 @@ export function ProductTable({
                 <ProductStatusBadge status={status} />
               </div>
 
-              <div className="flex items-center justify-between text-caption">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-caption">
                 <div>
                   <span className="text-text-secondary">Validade: </span>
                   <span className="font-semibold text-text-primary">
@@ -256,7 +256,7 @@ export function ProductTable({
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-1 pt-1">
+              <div className="flex flex-wrap items-center justify-end gap-1 pt-1">
                 {product.quantity > 0 ? (
                   <Button
                     type="button"

@@ -184,14 +184,14 @@ export function AppHeader() {
             }}
             aria-label={`Notificações (${unreadCount} não lidas)`}
             aria-expanded={notifOpen}
-            className="relative inline-flex h-9 w-9 items-center justify-center rounded-DEFAULT border border-border bg-surface text-text-secondary transition-colors hover:bg-surface-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="relative inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-DEFAULT border border-border bg-surface text-text-secondary transition-colors hover:bg-surface-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <Bell className="h-4 w-4" />
             {unreadCount > 0 ? (
               <span
                 key={unreadCount}
                 aria-hidden="true"
-                className="absolute -right-1 -top-1 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white animate-dropdown-enter"
+                className="absolute -right-1 -top-1 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-[#151010] animate-dropdown-enter"
               >
                 {unreadCount > 99 ? "99+" : unreadCount}
               </span>

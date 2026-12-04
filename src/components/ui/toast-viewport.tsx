@@ -18,7 +18,7 @@ export function ToastViewport() {
 
   return (
     <div
-      className="fixed bottom-20 md:bottom-5 right-4 z-50 flex flex-col gap-2.5 w-[calc(100vw-2rem)] max-w-sm pointer-events-none"
+      className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-5 right-4 z-50 flex flex-col gap-2.5 w-[calc(100vw-2rem)] max-w-sm pointer-events-none"
       aria-live="polite"
     >
       {toasts.map((toast) => {

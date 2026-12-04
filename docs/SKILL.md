@@ -168,3 +168,10 @@ Sempre que concluir qualquer alteração ou passo do roteiro:
 3. Confirme que não há dados fictícios/temporários injetados no estado inicial.
 4. Valide o login com `despensa.adm.local.com` / `despensalocalnetwork092` e o isolamento de permissões entre `admin` e `user`.
 5. Valide layout sem rolagem horizontal entre `320px` e `1920px`.
+
+## Validação do Bloco 4
+
+- Fontes locais em `src/app/fonts/`, com suas licenças.
+- Testes de domínio em `tests/domain.test.mjs` (`npm test`, Node.js 22.15+).
+- Testes de produção serverless em `tests/production-smoke.test.mjs`.
+- Evidências, limites de autenticação e pendências em `docs/VALIDACAO_FINAL.md`.

@@ -253,7 +253,7 @@ export function ShoppingListCard({
                         className={cn(
                           "flex h-5 w-5 shrink-0 items-center justify-center rounded-sm border transition-colors",
                           item.purchased
-                            ? "border-primary bg-primary text-white"
+                            ? "border-primary bg-primary text-white dark:text-[#101d14]"
                             : "border-border bg-surface hover:border-primary"
                         )}
                       >
@@ -290,7 +290,7 @@ export function ShoppingListCard({
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-end gap-1.5 pl-8 sm:pl-0">
+                    <div className="flex flex-wrap items-center justify-end gap-1.5">
                       <Button
                         type="button"
                         variant="outline"

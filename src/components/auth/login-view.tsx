@@ -324,7 +324,7 @@ export function LoginView() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group relative flex h-11 w-full items-center justify-center gap-2 rounded-DEFAULT bg-[#123322] dark:bg-forest px-4 text-body-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#183D2B] dark:hover:bg-primary hover:shadow-md active:scale-[0.99] disabled:opacity-70"
+                className="group relative flex h-11 w-full items-center justify-center gap-2 rounded-DEFAULT bg-[#123322] dark:bg-forest px-4 text-body-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#183D2B] dark:hover:bg-primary dark:hover:text-[#101d14] hover:shadow-md active:scale-[0.99] disabled:opacity-70"
               >
                 {isSubmitting ? (
                   <>

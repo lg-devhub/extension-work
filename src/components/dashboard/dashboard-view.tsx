@@ -345,7 +345,7 @@ export function DashboardView() {
                 onClick={() => setCreateListOpen(true)}
                 className="flex flex-col items-start gap-2 rounded-lg border border-border bg-surface-secondary/50 p-4 text-left transition-colors hover:border-primary hover:bg-surface-secondary"
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-DEFAULT bg-primary text-white">
+                <div className="flex h-9 w-9 items-center justify-center rounded-DEFAULT bg-primary text-white dark:text-[#101d14]">
                   <ShoppingCart className="h-4 w-4" />
                 </div>
                 <div>

@@ -27,7 +27,7 @@ export function FilterDropdown({
   className,
 }: FilterDropdownProps) {
   return (
-    <div className={cn("relative", className)}>
+    <div className={cn("relative min-w-0", className)}>
       <label htmlFor={id} className="sr-only">
         {label}
       </label>

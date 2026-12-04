@@ -41,16 +41,16 @@ export function StatCard({
   return (
     <Card
       className={cn(
-        "p-5 transition-colors hover:border-sage/70 flex flex-col justify-between gap-3",
+        "min-w-0 p-4 sm:p-5 transition-colors hover:border-sage/70 flex flex-col justify-between gap-3",
         className
       )}
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-2">
         <div>
           <p className="text-caption font-medium text-text-secondary">
             {title}
           </p>
-          <p className="mt-1.5 font-heading text-2xl sm:text-[1.75rem] font-bold text-text-primary leading-tight">
+          <p className="mt-1.5 break-words font-heading text-2xl sm:text-[1.75rem] font-bold text-text-primary leading-tight">
             {value}
           </p>
         </div>
@@ -64,8 +64,8 @@ export function StatCard({
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-2 pt-1 border-t border-border/60">
-        <span className="text-caption text-text-secondary truncate">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-border/60">
+        <span className="text-caption text-text-secondary break-words min-w-0">
           {subtitle}
         </span>
         {badgeText ? (

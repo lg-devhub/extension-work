@@ -140,3 +140,11 @@ Antes de finalizar qualquer tarefa ou passo de `docs/PROXIMOS_PASSOS.md`:
 3. Execute `npm run build` para validar que o Next.js compila todas as rotas (incluindo API Routes) e folhas de estilo sem erros.
 4. Verifique a responsividade entre `320px` (mobile) e `1920px` (desktop), garantindo ausência de barra de rolagem horizontal (`overflow-x`).
 5. Ao concluir um passo de `docs/PROXIMOS_PASSOS.md`, marque seu checkbox `[x]` no documento e atualize `docs/AGENTS.md` e `docs/SKILL.md` se houver novos arquivos ou convenções.
+
+## 8. Validação técnica e escopo da demonstração
+
+A tipografia é empacotada localmente em `src/app/fonts/` (licenças SIL OFL).
+O checklist e evidências do Bloco 4 ficam em `docs/VALIDACAO_FINAL.md`.
+Os testes automatizados são executados por `npm test` (Node.js 22.15+).
+A autenticação vigente é local e os perfis não equivalem a uma autorização
+de servidor; não utilizar credenciais reais/reutilizadas nessa versão.

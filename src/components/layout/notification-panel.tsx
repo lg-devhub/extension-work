@@ -99,7 +99,7 @@ export function NotificationPanel({ open, onClose }: NotificationPanelProps) {
     <>
       <div className="fixed inset-0 z-40" onClick={onClose} aria-hidden="true" />
       <div
-        className="absolute right-0 top-12 z-50 w-[calc(100vw-1.5rem)] max-w-sm overflow-hidden rounded-xl border border-border bg-surface shadow-lg origin-top-right animate-dropdown-enter"
+        className="fixed left-3 right-3 top-[4.5rem] sm:absolute sm:left-auto sm:right-0 sm:top-12 z-50 sm:w-96 max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-5.5rem)] flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-lg origin-top-right animate-dropdown-enter"
         role="dialog"
         aria-modal="false"
         aria-label="Painel de notificações"
@@ -148,7 +148,7 @@ export function NotificationPanel({ open, onClose }: NotificationPanelProps) {
           ) : null}
 
           {total > 0 ? (
-            <div className="mt-2.5 flex items-center justify-between gap-2">
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
               <div
                 className="inline-flex rounded-sm border border-border bg-surface p-0.5"
                 role="tablist"
@@ -193,7 +193,7 @@ export function NotificationPanel({ open, onClose }: NotificationPanelProps) {
 
         {/* Lista */}
         <div
-          className="max-h-[22rem] overflow-y-auto divide-y divide-border scrollbar-subtle"
+          className="min-h-0 max-h-[22rem] flex-1 overflow-y-auto overscroll-contain divide-y divide-border scrollbar-subtle"
           aria-live="polite"
         >
           {visible.length === 0 ? (
@@ -267,7 +267,7 @@ export function NotificationPanel({ open, onClose }: NotificationPanelProps) {
                             : `Marcar "${notif.title}" como lida`
                         }
                         title={notif.read ? "Marcar como não lida" : "Marcar como lida"}
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-sm text-text-muted transition-colors hover:bg-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="inline-flex h-9 w-9 sm:h-7 sm:w-7 items-center justify-center rounded-sm text-text-muted transition-colors hover:bg-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         {notif.read ? (
                           <Bell className="h-3.5 w-3.5" />
@@ -280,7 +280,7 @@ export function NotificationPanel({ open, onClose }: NotificationPanelProps) {
                         onClick={() => dismissNotification(notif.id)}
                         aria-label={`Dispensar "${notif.title}"`}
                         title="Dispensar"
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-sm text-text-muted transition-colors hover:bg-surface hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="inline-flex h-9 w-9 sm:h-7 sm:w-7 items-center justify-center rounded-sm text-text-muted transition-colors hover:bg-surface hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -293,7 +293,7 @@ export function NotificationPanel({ open, onClose }: NotificationPanelProps) {
         </div>
 
         {/* Rodapé */}
-        <div className="flex items-center justify-between gap-2 border-t border-border bg-surface-secondary/40 px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-surface-secondary/40 px-4 py-2.5">
           <Link
             href="/expiration-alerts"
             onClick={onClose}

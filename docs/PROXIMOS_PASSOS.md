@@ -157,10 +157,15 @@ Este documento organiza **todos os próximos passos planejados** para a evoluç�
 
 ---
 
-### [ ] Passo 12 — Validação de build de produção e Checklist de Deploy na Vercel
+### [x] Passo 12 — Validação de build de produção e Checklist de Deploy na Vercel
 - **Objetivo:** Garantir que o projeto compile sem erros e esteja 100% pronto para publicação online na Vercel.
 - **O que fazer:**
   - Executar `npx tsc --noEmit`, `npm run lint` e `npm run build` confirmando saída limpa com zero erros.
   - Testar o servidor de produção localmente (`npm run start`) simulando `VERCEL=1` para confirmar que o modo serverless + download/importação de planilhas `.xlsx` funciona perfeitamente sem escrita em disco.
   - Confirmar `.gitignore` protegendo `database/*.xlsx`, atualizar o `README.md` com as novidades concluídas e marcar os passos finalizados.
 - **Critério de conclusão:** Build de produção verde, modo `VERCEL=1` validado e repositório pronto para `git push` e deploy na Vercel.
+
+> Resultado de 04/12/2026: Passo 12 validado tecnicamente em ambiente local
+> simulando Vercel. Passo 11 com ajustes de responsividade e testes de domínio
+> realizados, mas ainda aberto para inspeção visual completa e validação
+> interativa. Ver [VALIDACAO_FINAL.md](VALIDACAO_FINAL.md).

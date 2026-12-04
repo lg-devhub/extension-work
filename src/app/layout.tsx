@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { DespensaProvider } from "@/hooks/use-despensa";
 import { ThemeProvider } from "@/hooks/use-theme";
 import { THEME_STORAGE_KEY } from "@/lib/constants";
 import { ToastViewport } from "@/components/ui/toast-viewport";
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/InterVariable.woff2",
+  weight: "100 900",
   variable: "--font-inter",
   display: "swap",
 });
 
-const manrope = Manrope({
-  subsets: ["latin"],
+const manrope = localFont({
+  src: "./fonts/Manrope.ttf",
+  weight: "200 800",
   variable: "--font-manrope",
   display: "swap",
 });

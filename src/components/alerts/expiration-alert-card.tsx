@@ -113,7 +113,7 @@ export function ExpirationAlertCard({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm bg-surface/85 px-3 py-2 border border-border/70 text-caption">
-        <span className="inline-flex items-center gap-1.5 font-medium text-text-primary">
+        <span className="inline-flex flex-wrap items-center gap-1.5 font-medium text-text-primary">
           <Calendar className="h-3.5 w-3.5 text-primary" />
           Validade: {formatDateBR(product.expirationDate)}
         </span>
@@ -131,13 +131,13 @@ export function ExpirationAlertCard({
         </span>
       </div>
 
-      <div className="flex items-center justify-between gap-2 pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
         <span className="inline-flex items-center gap-1 text-caption text-text-secondary">
           <MapPin className="h-3.5 w-3.5 text-primary" />
           {product.location}
         </span>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {onMarkConsumed && product.quantity > 0 ? (
             <Button
               type="button"

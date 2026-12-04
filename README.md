@@ -68,7 +68,7 @@ O **Despensa+** nasceu no âmbito de extensão universitária da **Faculdade de 
 - **Ícones:** [Lucide React](https://lucide.dev/)
 - **Visualização de Dados:** [Recharts](https://recharts.org/)
 - **Formulários e Validação:** [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/)
-- **Tipografia Otimizada:** Google Fonts (`Manrope` para títulos e `Inter` para interface) via `next/font`
+- **Tipografia Otimizada:** Fontes locais (`Manrope` para títulos e `Inter` para interface) via `next/font/local` (licenças SIL OFL incluídas)
 
 ---
 
@@ -281,3 +281,21 @@ Toda a documentação técnica para manutenção e evolução com agentes de IA 
   *(No PowerShell do Windows: `Remove-Item -Recurse -Force .next; npm run dev`)*
 - **Ainda aparecem itens antigos salvos no navegador:**
   O sistema já realiza migração automática limpando itens fictícios antigos da chave v1. Se quiser zerar tudo manualmente a qualquer momento, use o botão **Limpar Produtos, Listas e Descartes** em **Configurações (`/settings`)**.
+
+## 13. Validação técnica final (Bloco 4)
+
+A revisão mobile inclui correções de modais, controles de toque, contraste
+dos temas e área segura da navegação inferior. As fontes são locais, sem
+downloads externos no build.
+
+- `npm test`: cinco testes de estoque, notificações, contas, armazenamento
+  no navegador e planilhas (Node.js 22.15+; recomendado Node 24).
+- `node --test tests/production-smoke.test.mjs`: verifica o servidor de produção
+  iniciado com `VERCEL=1`, as rotas e importação/exportação Excel sem escrita em disco.
+- Consulte [Validação final](docs/VALIDACAO_FINAL.md) para o roteiro, resultados,
+  pendências visuais e checklist de deploy.
+
+**Escopo de demonstração:** na Vercel os dados persistem por navegador.
+A autenticação e os papéis atuais são locais e não constituem autenticação
+segura de servidor. Não utilize senhas reais ou reutilizadas nem dados
+confidenciais nessa versão. A auditoria visual completa permanece pendente.

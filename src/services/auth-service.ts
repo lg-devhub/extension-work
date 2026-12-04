@@ -126,7 +126,7 @@ export function createUserAccount(
   session: AuthenticatedSession | null,
   payload: CreateUserAccountInput
 ): ServiceResult<{ accounts: SystemUserAccount[]; account: SystemUserAccount }> {
-  const permissionError = requireAdmin(session);
+  const permissionError = requireAdmin(resolveSession(session, accounts));
   if (permissionError) return fail(permissionError);
 
   const parsed = createUserAccountSchema.safeParse(payload);
@@ -154,7 +154,7 @@ export function revokeUserAccount(
   session: AuthenticatedSession | null,
   userId: string
 ): ServiceResult<{ accounts: SystemUserAccount[]; removed: SystemUserAccount }> {
-  const permissionError = requireAdmin(session);
+  const permissionError = requireAdmin(resolveSession(session, accounts));
   if (permissionError) return fail(permissionError);
 
   const current = ensureAdminAccount(accounts);

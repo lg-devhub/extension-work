@@ -23,7 +23,7 @@ export function PageHeader({
         className
       )}
     >
-      <div className="space-y-1">
+      <div className="space-y-1 min-w-0 break-words">
         <div className="flex flex-wrap items-center gap-2.5">
           <h1 className="font-heading text-page-title sm:text-page-title-lg text-text-primary">
             {title}
@@ -37,7 +37,7 @@ export function PageHeader({
         ) : null}
       </div>
       {actions ? (
-        <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
+        <div className="flex min-w-0 flex-wrap items-center gap-2.5 sm:justify-end">
           {actions}
         </div>
       ) : null}
