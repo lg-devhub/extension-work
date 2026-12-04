@@ -56,7 +56,7 @@ function formatMonthKeyPT(monthKey: string): string {
 
 function ChartEmptyNotice({ message }: { message: string }) {
   return (
-    <div className="flex h-[250px] w-full flex-col items-center justify-center rounded-DEFAULT border border-dashed border-border bg-surface-secondary/40 px-6 text-center">
+    <div className="flex min-h-[144px] sm:min-h-[180px] w-full flex-col items-center justify-center rounded border border-dashed border-border bg-surface-secondary/40 px-4 py-6 text-center">
       <Package className="mb-2.5 h-7 w-7 text-text-muted" />
       <p className="max-w-xs text-caption text-text-secondary">{message}</p>
     </div>
@@ -180,7 +180,7 @@ export function AnalyticsView() {
 
       <section
         aria-label="Indicadores analíticos resumidos"
-        className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
+        className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"
       >
         <StatCard
           title="Redução de Desperdício"
@@ -233,7 +233,7 @@ export function AnalyticsView() {
           }
         >
           {!isHydrated ? (
-            <div className="h-[270px] w-full animate-pulse rounded-DEFAULT bg-surface-secondary" />
+            <div className="h-[270px] w-full animate-pulse rounded bg-surface-secondary" />
           ) : monthlyWasteSeries.length === 0 ? (
             <ChartEmptyNotice message="Nenhum descarte registrado ainda. Quando houver registros no Histórico de Descarte, a evolução mensal será exibida aqui." />
           ) : (
@@ -310,7 +310,7 @@ export function AnalyticsView() {
           }
         >
           {!isHydrated ? (
-            <div className="h-[270px] w-full animate-pulse rounded-DEFAULT bg-surface-secondary" />
+            <div className="h-[270px] w-full animate-pulse rounded bg-surface-secondary" />
           ) : monthlyWasteSeries.length === 0 ? (
             <ChartEmptyNotice message="Nenhum impacto financeiro registrado ainda. Os valores descartados por mês aparecerão automaticamente aqui." />
           ) : (
@@ -369,7 +369,7 @@ export function AnalyticsView() {
           }
         >
           {!isHydrated ? (
-            <div className="h-[270px] w-full animate-pulse rounded-DEFAULT bg-surface-secondary" />
+            <div className="h-[270px] w-full animate-pulse rounded bg-surface-secondary" />
           ) : discardedRanking.length === 0 ? (
             <ChartEmptyNotice message="Nenhum alimento descartado foi registrado ainda." />
           ) : (
@@ -428,7 +428,7 @@ export function AnalyticsView() {
           }
         >
           {!isHydrated ? (
-            <div className="h-[270px] w-full animate-pulse rounded-DEFAULT bg-surface-secondary" />
+            <div className="h-[270px] w-full animate-pulse rounded bg-surface-secondary" />
           ) : purchasedRanking.length === 0 ? (
             <ChartEmptyNotice message="Nenhum item cadastrado em Listas de Compras ainda. Adicione itens às suas listas para visualizar o volume planejado." />
           ) : (
@@ -483,7 +483,7 @@ export function AnalyticsView() {
         footer={`Total de ${products.length} produto(s) distribuído(s) em ${categoryDistribution.length} categoria(s).`}
       >
         {!isHydrated ? (
-          <div className="h-[250px] w-full animate-pulse rounded-DEFAULT bg-surface-secondary" />
+          <div className="h-[250px] w-full animate-pulse rounded bg-surface-secondary" />
         ) : categoryDistribution.length === 0 ? (
           <ChartEmptyNotice message="Seu estoque está vazio no momento. Cadastre produtos em Meu Estoque para visualizar a distribuição por categoria." />
         ) : (
@@ -499,7 +499,7 @@ export function AnalyticsView() {
                     cy="50%"
                     innerRadius={55}
                     outerRadius={90}
-                    paddingAngle={3}
+                    paddingAngle={3} isAnimationActive={false}
                   >
                     {categoryDistribution.map((entry) => (
                       <Cell key={entry.name} fill={entry.color} />
@@ -522,7 +522,7 @@ export function AnalyticsView() {
                 return (
                   <div
                     key={item.name}
-                    className="flex items-center justify-between gap-2 rounded-DEFAULT border border-border bg-surface-secondary/50 px-3 py-2"
+                    className="flex items-center justify-between gap-2 rounded border border-border bg-surface-secondary/50 px-3 py-2"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span

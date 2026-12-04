@@ -118,7 +118,7 @@ export function WasteHistoryView() {
 
       <section
         aria-label="Indicadores do histórico de descarte"
-        className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
+        className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"
       >
         <StatCard
           title="Ocorrências Registradas"

@@ -35,7 +35,7 @@ export function ConfirmDialog({
     >
       <div className="space-y-5">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-DEFAULT bg-danger-subtle text-danger border border-danger/20">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-danger-subtle text-danger border border-danger/20">
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           </div>
           <p className="text-body-sm text-text-secondary leading-relaxed">

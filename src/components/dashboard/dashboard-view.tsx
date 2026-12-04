@@ -80,43 +80,44 @@ export function DashboardView() {
   const firstName = displayName.split(" ")[0];
 
   return (
-    <div className="space-y-6">
-      <Card className="p-5 sm:p-6 bg-surface border-border">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 text-caption font-medium text-primary">
+    <div className="space-y-5 sm:space-y-6">
+      <Card className="relative overflow-hidden rounded-2xl p-4 sm:p-7 bg-[#183D2B] dark:bg-[#204532] border-transparent text-white">
+        <Leaf className="pointer-events-none absolute -right-8 -top-10 h-44 w-44 rotate-12 text-white/[0.07]" aria-hidden="true" />
+        <div className="relative flex flex-col xl:flex-row xl:items-center xl:justify-between gap-5">
+          <div className="space-y-2 min-w-0">
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-[#C6D9C6]">
               <Calendar className="h-3.5 w-3.5" />
               <span>{formatFullCurrentDateBR()}</span>
             </div>
-            <h1 className="font-heading text-page-title sm:text-page-title-lg text-text-primary">
-              Olá, {firstName}. Bem-vindo(a) ao Despensa+
+            <h1 className="font-heading text-2xl sm:text-3xl font-bold text-white leading-tight break-words">
+              Olá, {firstName}!
             </h1>
-            <p className="text-body-sm text-text-secondary max-w-2xl">
-              Monitore os alimentos armazenados em{" "}
-              <span className="font-medium text-text-primary">
-                {preferences.householdName}
-              </span>
-              , acompanhe prazos de validade e organize suas compras com zero desperdício.
+            <p className="text-body-sm leading-relaxed text-[#DCE8DC] max-w-xl">
+              Sua despensa em dia. Organize alimentos, planeje compras e evite desperdícios.
             </p>
+            <div className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white">
+              <Leaf className="h-3.5 w-3.5 shrink-0" />
+              <span className="break-words">{preferences.householdName}</span>
+            </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 shrink-0">
+          <div className="grid grid-cols-2 xl:grid-cols-3 gap-2 min-w-0">
             <Button
               type="button"
               onClick={() => setAddProductOpen(true)}
-              className="w-full sm:w-auto"
+              className="col-span-2 xl:col-span-1 w-full bg-white text-[#183D2B] hover:bg-[#EAF4EE] dark:hover:text-[#183D2B] font-semibold"
             >
               <Plus className="h-4 w-4" />
               Adicionar Produto
             </Button>
             <Button
               type="button"
-              variant="secondary"
+              variant="outline"
               onClick={() => setCreateListOpen(true)}
-              className="w-full sm:w-auto"
+              className="w-full px-2 sm:px-4 border-white/25 bg-white/10 text-white hover:bg-white/20 hover:border-white/40"
             >
               <ShoppingCart className="h-4 w-4" />
-              Criar Lista de Compras
+              Nova lista
             </Button>
             <Button
               type="button"
@@ -125,10 +126,10 @@ export function DashboardView() {
                 setWastePreselected(null);
                 setRecordWasteOpen(true);
               }}
-              className="w-full sm:w-auto"
+              className="w-full px-2 sm:px-4 border-white/25 bg-white/10 text-white hover:bg-white/20 hover:border-white/40"
             >
-              <Trash2 className="h-4 w-4 text-danger" />
-              Registrar Descarte
+              <Trash2 className="h-4 w-4" />
+              Descarte
             </Button>
           </div>
         </div>
@@ -136,7 +137,7 @@ export function DashboardView() {
 
       <section
         aria-label="Indicadores principais da despensa"
-        className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
+        className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"
       >
         <StatCard
           title="Total de Produtos"
@@ -179,7 +180,7 @@ export function DashboardView() {
       </section>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        <div className="xl:col-span-7 space-y-6">
+        <div className="order-2 xl:order-1 xl:col-span-7 space-y-6">
           <Card className="p-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-border">
               <div>
@@ -279,7 +280,7 @@ export function DashboardView() {
                     return (
                       <div
                         key={product.id}
-                        className="py-3 flex items-center justify-between gap-2.5"
+                        className="py-3 flex flex-col items-start gap-2"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <ProductAvatar
@@ -288,7 +289,7 @@ export function DashboardView() {
                             size="sm"
                           />
                           <div className="min-w-0">
-                            <p className="text-body-sm font-semibold text-text-primary truncate">
+                            <p className="text-body-sm font-semibold text-text-primary break-words">
                               {product.name}
                             </p>
                             <p className="text-caption text-text-secondary">
@@ -309,83 +310,13 @@ export function DashboardView() {
             )}
           </Card>
 
-          <Card className="p-5">
-            <div className="flex items-center justify-between gap-2 pb-4 border-b border-border">
-              <div>
-                <h2 className="font-heading text-section-title font-bold text-text-primary">
-                  Ações Rápidas da Residência
-                </h2>
-                <p className="text-caption text-text-secondary">
-                  Atalhos diretos para as tarefas mais frequentes do dia a dia.
-                </p>
-              </div>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4">
-              <button
-                type="button"
-                onClick={() => setAddProductOpen(true)}
-                className="flex flex-col items-start gap-2 rounded-lg border border-border bg-surface-secondary/50 p-4 text-left transition-colors hover:border-primary hover:bg-surface-secondary"
-              >
-                <div className="flex h-9 w-9 items-center justify-center rounded-DEFAULT bg-forest text-white">
-                  <Plus className="h-4 w-4" />
-                </div>
-                <div>
-                  <p className="font-heading text-body-sm font-bold text-text-primary">
-                    Adicionar Produto
-                  </p>
-                  <p className="mt-0.5 text-caption text-text-secondary">
-                    Registre novos itens na despensa ou geladeira.
-                  </p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setCreateListOpen(true)}
-                className="flex flex-col items-start gap-2 rounded-lg border border-border bg-surface-secondary/50 p-4 text-left transition-colors hover:border-primary hover:bg-surface-secondary"
-              >
-                <div className="flex h-9 w-9 items-center justify-center rounded-DEFAULT bg-primary text-white dark:text-[#101d14]">
-                  <ShoppingCart className="h-4 w-4" />
-                </div>
-                <div>
-                  <p className="font-heading text-body-sm font-bold text-text-primary">
-                    Criar Lista de Compras
-                  </p>
-                  <p className="mt-0.5 text-caption text-text-secondary">
-                    Monte sua lista com itens em falta.
-                  </p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setWastePreselected(null);
-                  setRecordWasteOpen(true);
-                }}
-                className="flex flex-col items-start gap-2 rounded-lg border border-border bg-surface-secondary/50 p-4 text-left transition-colors hover:border-danger/50 hover:bg-danger-subtle/30"
-              >
-                <div className="flex h-9 w-9 items-center justify-center rounded-DEFAULT bg-danger-subtle text-danger border border-danger/25">
-                  <Trash2 className="h-4 w-4" />
-                </div>
-                <div>
-                  <p className="font-heading text-body-sm font-bold text-text-primary">
-                    Registrar Descarte
-                  </p>
-                  <p className="mt-0.5 text-caption text-text-secondary">
-                    Anote perdas para melhorar o consumo.
-                  </p>
-                </div>
-              </button>
-            </div>
-          </Card>
         </div>
 
-        <div className="xl:col-span-5 space-y-6">
+        <div className="order-1 xl:order-2 xl:col-span-5 space-y-6">
           <Card className="p-5">
-            <div className="flex items-center justify-between gap-2 pb-4 border-b border-border">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border">
+              <div className="flex flex-wrap items-center gap-2">
                 <h2 className="font-heading text-section-title font-bold text-text-primary">
                   Alertas de Validade
                 </h2>
@@ -428,7 +359,7 @@ export function DashboardView() {
           </Card>
 
           <Card className="p-5">
-            <div className="flex items-center justify-between gap-2 pb-4 border-b border-border">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border">
               <div>
                 <h2 className="font-heading text-section-title font-bold text-text-primary">
                   Atividade Recente

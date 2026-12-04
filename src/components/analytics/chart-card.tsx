@@ -21,9 +21,9 @@ export function ChartCard({
   className,
 }: ChartCardProps) {
   return (
-    <Card className={cn("p-5 flex flex-col justify-between gap-4", className)}>
-      <div className="flex items-start justify-between gap-3">
-        <div>
+    <Card className={cn("p-4 sm:p-5 flex flex-col justify-between gap-3 sm:gap-4", className)}>
+      <div className="flex flex-col items-start sm:flex-row sm:justify-between gap-2">
+        <div className="min-w-0">
           <h3 className="font-heading text-card-title font-bold text-text-primary">
             {title}
           </h3>
@@ -38,7 +38,7 @@ export function ChartCard({
         ) : null}
       </div>
 
-      <div className="w-full min-h-[260px] flex items-center justify-center">
+      <div className="w-full min-w-0 flex items-center justify-center">
         {children}
       </div>
 

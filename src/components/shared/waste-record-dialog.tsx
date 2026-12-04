@@ -156,7 +156,7 @@ export function WasteRecordDialog({
               id="quick-fill-product"
               defaultValue=""
               onChange={(e) => handleQuickFillProduct(e.target.value)}
-              className="h-10 w-full rounded-DEFAULT border border-border bg-surface-secondary px-3 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="h-10 w-full rounded border border-border bg-surface-secondary px-3 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <option value="">Preencher manualmente...</option>
               {products.map((prod) => (
@@ -198,7 +198,7 @@ export function WasteRecordDialog({
             <select
               id="waste-category"
               {...register("category")}
-              className="h-10 w-full rounded-DEFAULT border border-border bg-surface px-3 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="h-10 w-full rounded border border-border bg-surface px-3 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               {PRODUCT_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -218,7 +218,7 @@ export function WasteRecordDialog({
             <select
               id="waste-reason"
               {...register("reason")}
-              className="h-10 w-full rounded-DEFAULT border border-border bg-surface px-3 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="h-10 w-full rounded border border-border bg-surface px-3 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               {(Object.keys(DISPOSAL_REASON_LABELS) as DisposalReason[]).map(
                 (reasonKey) => (
@@ -261,7 +261,7 @@ export function WasteRecordDialog({
             <select
               id="waste-unit"
               {...register("unit")}
-              className="h-10 w-full rounded-DEFAULT border border-border bg-surface px-3 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="h-10 w-full rounded border border-border bg-surface px-3 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               {MEASUREMENT_UNITS.map((u) => (
                 <option key={u.value} value={u.value}>
@@ -317,7 +317,7 @@ export function WasteRecordDialog({
           </div>
         </div>
 
-        <label className="flex items-center gap-2.5 rounded-DEFAULT border border-border bg-surface-secondary/70 p-3 cursor-pointer">
+        <label className="flex items-center gap-2.5 rounded border border-border bg-surface-secondary/70 p-3 cursor-pointer">
           <input
             type="checkbox"
             {...register("deductFromInventory")}

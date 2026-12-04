@@ -41,7 +41,7 @@ export function MobileNavigation() {
         className="fixed bottom-0 inset-x-0 z-30 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm lg:hidden"
         aria-label="Navegação inferior móvel"
       >
-        <div className="grid grid-cols-5 h-16 max-w-md mx-auto px-1">
+        <div className="grid grid-cols-5 h-[4.25rem] max-w-md mx-auto px-1">
           {PRIMARY_MOBILE_TABS.map((tab) => {
             const isActive =
               pathname === tab.href || pathname.startsWith(`${tab.href}/`);
@@ -53,12 +53,12 @@ export function MobileNavigation() {
             return (
               <Link
                 key={tab.href}
-                href={tab.href}
+                href={tab.href} aria-current={isActive ? "page" : undefined}
                 onClick={() => setDrawerOpen(false)}
                 className={cn(
-                  "relative flex flex-col items-center justify-center gap-1 rounded-DEFAULT py-1 text-[11px] font-medium transition-all duration-150 active:scale-95",
+                  "relative flex flex-col items-center justify-center gap-1 rounded py-1 text-[11px] font-medium transition-all duration-150 active:scale-95",
                   isActive
-                    ? "text-forest dark:text-primary font-semibold"
+                    ? "bg-primary/10 text-forest dark:text-primary font-semibold"
                     : "text-text-secondary hover:text-text-primary"
                 )}
               >
@@ -93,9 +93,9 @@ export function MobileNavigation() {
             aria-expanded={drawerOpen}
             aria-label="Abrir menu completo"
             className={cn(
-              "relative flex flex-col items-center justify-center gap-1 rounded-DEFAULT py-1 text-[11px] font-medium transition-colors",
+              "relative flex flex-col items-center justify-center gap-1 rounded py-1 text-[11px] font-medium transition-colors",
               drawerOpen || isSecondaryActive
-                ? "text-forest font-semibold"
+                ? "bg-primary/10 text-forest dark:text-primary font-semibold"
                 : "text-text-secondary hover:text-text-primary"
             )}
           >
@@ -157,12 +157,12 @@ export function MobileNavigation() {
                 return (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={item.href} aria-current={isActive ? "page" : undefined}
                     onClick={() => setDrawerOpen(false)}
                     className={cn(
-                      "flex items-center justify-between rounded-DEFAULT px-3.5 py-3 text-body-sm font-medium transition-colors",
+                      "flex items-center justify-between rounded px-3.5 py-3 text-body-sm font-medium transition-colors",
                       isActive
-                        ? "bg-surface-secondary text-forest font-semibold"
+                        ? "bg-surface-secondary bg-primary/10 text-forest dark:text-primary font-semibold"
                         : "text-text-secondary hover:bg-surface-secondary/60 hover:text-text-primary"
                     )}
                   >

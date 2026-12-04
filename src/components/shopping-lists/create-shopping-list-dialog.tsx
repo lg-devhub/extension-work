@@ -110,7 +110,7 @@ export function CreateShoppingListDialog({
         </div>
 
         {outOfStockOrLowProducts.length > 0 ? (
-          <label className="flex items-start gap-2.5 rounded-DEFAULT border border-border bg-surface-secondary/70 p-3.5 cursor-pointer">
+          <label className="flex items-start gap-2.5 rounded border border-border bg-surface-secondary/70 p-3.5 cursor-pointer">
             <input
               type="checkbox"
               {...register("includeOutOfStockItems")}

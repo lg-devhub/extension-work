@@ -87,7 +87,7 @@ export function AppHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-border bg-surface/95 px-4 sm:px-6 lg:px-8 backdrop-blur-sm">
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-2 border-b border-border bg-surface/95 px-3 sm:px-6 lg:px-8 backdrop-blur-sm">
       <div className="flex items-center gap-3 min-w-0">
         <Link
           href="/dashboard"
@@ -107,7 +107,7 @@ export function AppHeader() {
             <span className="text-primary truncate">{pageMeta.breadcrumb}</span>
           </nav>
           <p className="font-heading text-body sm:text-card-title font-bold text-text-primary truncate">
-            {pageMeta.title}
+            <span className="sm:hidden">{({"/dashboard":"Painel","/inventory":"Estoque","/shopping-lists":"Compras","/expiration-alerts":"Validade","/waste-history":"Descarte","/analytics":"Relatórios","/settings":"Configurações"} as Record<string,string>)[pathname] ?? pageMeta.title}</span><span className="hidden sm:inline">{pageMeta.title}</span>
           </p>
         </div>
       </div>
@@ -132,7 +132,7 @@ export function AppHeader() {
               }
               onChange={(e) => setGlobalSearchQuery(e.target.value)}
               placeholder="Buscar no estoque..."
-              className="h-9 w-full rounded-DEFAULT border border-border bg-surface-secondary/70 pl-9 pr-3 text-caption text-text-primary placeholder:text-text-muted transition-colors focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary"
+              className="h-9 w-full rounded border border-border bg-surface-secondary/70 pl-9 pr-3 text-caption text-text-primary placeholder:text-text-muted transition-colors focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </form>
 
@@ -184,7 +184,7 @@ export function AppHeader() {
             }}
             aria-label={`Notificações (${unreadCount} não lidas)`}
             aria-expanded={notifOpen}
-            className="relative inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-DEFAULT border border-border bg-surface text-text-secondary transition-colors hover:bg-surface-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="relative inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded border border-border bg-surface text-text-secondary transition-colors hover:bg-surface-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <Bell className="h-4 w-4" />
             {unreadCount > 0 ? (

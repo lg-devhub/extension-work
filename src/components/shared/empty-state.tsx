@@ -20,7 +20,7 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface/60 px-6 py-12 text-center",
+        "flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface/60 px-4 sm:px-6 py-8 sm:py-12 text-center",
         className
       )}
     >
@@ -33,7 +33,7 @@ export function EmptyState({
       <p className="mt-1.5 max-w-md text-body-sm text-text-secondary">
         {description}
       </p>
-      {action ? <div className="mt-5">{action}</div> : null}
+      {action ? <div className="mt-4 max-w-full">{action}</div> : null}
     </div>
   );
 }

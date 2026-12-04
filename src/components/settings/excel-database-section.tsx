@@ -134,7 +134,7 @@ export function ExcelDatabaseSection() {
     <Card className="p-5 sm:p-6 border-primary/25 bg-surface space-y-5">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-border">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-DEFAULT bg-forest text-white">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-forest text-white">
             <FileSpreadsheet className="h-5 w-5" />
           </div>
           <div>
@@ -166,20 +166,20 @@ export function ExcelDatabaseSection() {
 
         <div className="flex items-center gap-2 shrink-0 text-caption">
           {syncStatus === "syncing" ? (
-            <span className="inline-flex items-center gap-1.5 rounded-DEFAULT border border-border bg-surface-secondary px-2.5 py-1 font-medium text-text-secondary">
+            <span className="inline-flex items-center gap-1.5 rounded border border-border bg-surface-secondary px-2.5 py-1 font-medium text-text-secondary">
               <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
               Sincronizando...
             </span>
           ) : syncStatus === "error" ? (
             <span
               title={syncError ?? undefined}
-              className="inline-flex items-center gap-1.5 rounded-DEFAULT border border-danger/30 bg-danger-subtle px-2.5 py-1 font-medium text-danger"
+              className="inline-flex items-center gap-1.5 rounded border border-danger/30 bg-danger-subtle px-2.5 py-1 font-medium text-danger"
             >
               <AlertCircle className="h-3.5 w-3.5" />
               Erro ao sincronizar
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-DEFAULT border border-success/30 bg-success-subtle px-2.5 py-1 font-medium text-success">
+            <span className="inline-flex items-center gap-1.5 rounded border border-success/30 bg-success-subtle px-2.5 py-1 font-medium text-success">
               <CheckCircle2 className="h-3.5 w-3.5" />
               {formattedSyncTime
                 ? `Sincronizado às ${formattedSyncTime}`
@@ -197,16 +197,16 @@ export function ExcelDatabaseSection() {
         {/* Planilha Geral da Despensa */}
         <div className="rounded-lg border border-border bg-surface-secondary/45 p-4 flex flex-col justify-between gap-4">
           <div className="space-y-3">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-DEFAULT bg-surface border border-border text-forest">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="flex items-start gap-2.5 min-w-0">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-surface border border-border text-forest">
                   <Database className="h-4 w-4" />
                 </div>
                 <div>
                   <h3 className="font-heading text-card-title font-bold text-text-primary">
                     Planilha Geral da Despensa
                   </h3>
-                  <p className="text-[11px] font-mono text-text-muted">
+                  <p className="text-[11px] font-mono text-text-muted break-all">
                     {EXCEL_FILENAMES.data}
                   </p>
                 </div>
@@ -290,16 +290,16 @@ export function ExcelDatabaseSection() {
         {isAdmin ? (
           <div className="rounded-lg border border-forest/30 bg-surface-secondary/45 p-4 flex flex-col justify-between gap-4">
             <div className="space-y-3">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-DEFAULT bg-forest text-white">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="flex items-start gap-2.5 min-w-0">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-forest text-white">
                     <KeyRound className="h-4 w-4" />
                   </div>
                   <div>
                     <h3 className="font-heading text-card-title font-bold text-text-primary">
                       Planilha Isolada de Contas e Acessos
                     </h3>
-                    <p className="text-[11px] font-mono text-text-muted">
+                    <p className="text-[11px] font-mono text-text-muted break-all">
                       {EXCEL_FILENAMES.accounts}
                     </p>
                   </div>

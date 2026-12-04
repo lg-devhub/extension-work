@@ -68,7 +68,7 @@ export function ProductCard({
           >
             <ProductAvatar name={product.name} category={product.category} />
             <div className="min-w-0">
-              <h3 className="font-heading text-card-title font-semibold text-text-primary truncate group-hover:text-forest transition-colors">
+              <h3 className="font-heading text-card-title font-semibold text-text-primary break-words group-hover:text-forest transition-colors">
                 {product.name}
               </h3>
               <p className="text-caption text-text-secondary truncate">
@@ -79,7 +79,7 @@ export function ProductCard({
           <ProductStatusBadge status={status} className="shrink-0" />
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 rounded-DEFAULT bg-surface-secondary/65 p-3 border border-border/70">
+        <div className="grid grid-cols-2 gap-2.5 rounded bg-surface-secondary/65 p-3 border border-border/70">
           <div>
             <span className="text-[11px] font-medium text-text-secondary block">
               Disponível

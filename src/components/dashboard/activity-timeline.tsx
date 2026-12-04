@@ -87,8 +87,8 @@ export function ActivityTimeline({
               <Icon className="h-4 w-4" />
             </div>
             <div className="min-w-0 flex-1 pt-0.5">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-caption font-semibold text-text-primary truncate">
+              <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-0.5">
+                <p className="text-caption font-semibold text-text-primary break-words">
                   {event.title}
                 </p>
                 <span className="shrink-0 text-[11px] text-text-muted">

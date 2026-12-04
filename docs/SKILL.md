@@ -175,3 +175,6 @@ Sempre que concluir qualquer alteração ou passo do roteiro:
 - Testes de domínio em `tests/domain.test.mjs` (`npm test`, Node.js 22.15+).
 - Testes de produção serverless em `tests/production-smoke.test.mjs`.
 - Evidências, limites de autenticação e pendências em `docs/VALIDACAO_FINAL.md`.
+
+- Auditoria visual e de fluxo: `npm run test:e2e`, com Chromium instalado
+  e servidor em `VERCEL=1`. Capturas e rastros ficam em `test-results/`.

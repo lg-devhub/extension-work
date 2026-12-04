@@ -91,7 +91,7 @@ export function AppSidebar() {
       aria-label="Navegação lateral principal"
     >
       <div className="flex h-16 items-center gap-3 px-5 border-b border-border">
-        <div className="flex h-9 w-9 items-center justify-center rounded-DEFAULT bg-forest text-white shadow-sm">
+        <div className="flex h-9 w-9 items-center justify-center rounded bg-forest text-white shadow-sm">
           <Leaf className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
@@ -128,7 +128,7 @@ export function AppSidebar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "group relative flex items-center justify-between rounded-DEFAULT px-3 py-2.5 text-body-sm font-medium transition-all duration-150 active:scale-[0.99]",
+                  "group relative flex items-center justify-between rounded px-3 py-2.5 text-body-sm font-medium transition-all duration-150 active:scale-[0.99]",
                   isActive
                     ? "bg-surface-secondary text-forest dark:text-primary font-semibold"
                     : "text-text-secondary hover:bg-surface-secondary/70 hover:text-text-primary"
@@ -193,7 +193,7 @@ export function AppSidebar() {
       <div className="border-t border-border p-3.5 bg-surface-secondary/30">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-DEFAULT bg-forest text-caption font-bold text-white">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-forest text-caption font-bold text-white">
               {initials}
             </div>
             <div className="min-w-0">

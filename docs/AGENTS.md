@@ -148,3 +148,7 @@ O checklist e evidências do Bloco 4 ficam em `docs/VALIDACAO_FINAL.md`.
 Os testes automatizados são executados por `npm test` (Node.js 22.15+).
 A autenticação vigente é local e os perfis não equivalem a uma autorização
 de servidor; não utilizar credenciais reais/reutilizadas nessa versão.
+
+A revisão mobile utiliza cartões compactos, navegação com estado ativo,
+ações prioritárias e filtros recolhíveis. Preserve o comportamento
+responsivo e valide as 64 combinações com `npm run test:e2e` em modo serverless.

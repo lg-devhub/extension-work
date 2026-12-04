@@ -36,7 +36,7 @@ export function FilterDropdown({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label={label}
-        className="h-10 w-full appearance-none rounded-DEFAULT border border-border bg-surface pl-3 pr-9 py-2 text-body-sm text-text-primary transition-colors hover:border-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="h-10 w-full appearance-none rounded border border-border bg-surface pl-3 pr-9 py-2 text-body-sm text-text-primary transition-colors hover:border-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>

@@ -34,3 +34,7 @@ next-env.d.ts
 
 # banco de dados local em planilhas (dados reais e credenciais)
 /database/
+
+# Playwright artifacts
+/test-results/
+/playwright-report/

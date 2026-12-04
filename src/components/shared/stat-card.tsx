@@ -41,37 +41,37 @@ export function StatCard({
   return (
     <Card
       className={cn(
-        "min-w-0 p-4 sm:p-5 transition-colors hover:border-sage/70 flex flex-col justify-between gap-3",
+        "min-w-0 p-3 sm:p-5 transition-colors hover:border-sage/70 flex flex-col justify-between gap-2.5",
         className
       )}
     >
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <p className="text-caption font-medium text-text-secondary">
+      <div className="flex flex-col-reverse sm:flex-row items-start justify-between gap-2">
+        <div className="min-w-0 w-full">
+          <p className="text-xs sm:text-caption font-medium text-text-secondary leading-snug">
             {title}
           </p>
-          <p className="mt-1.5 break-words font-heading text-2xl sm:text-[1.75rem] font-bold text-text-primary leading-tight">
+          <p className="mt-1.5 break-words font-heading text-xl sm:text-[1.75rem] font-bold text-text-primary leading-tight">
             {value}
           </p>
         </div>
         <div
           className={cn(
-            "flex h-10 w-10 shrink-0 items-center justify-center rounded-DEFAULT border",
+            "flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded border",
             iconToneClasses[tone]
           )}
         >
-          <Icon className="h-5 w-5" aria-hidden="true" />
+          <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
         </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-border/60">
-        <span className="text-caption text-text-secondary break-words min-w-0">
+        <span className="text-[11px] sm:text-caption text-text-secondary break-words leading-snug min-w-0">
           {subtitle}
         </span>
         {badgeText ? (
           <span
             className={cn(
-              "shrink-0 rounded-sm px-2 py-0.5 text-[11px] font-semibold",
+              "shrink-0 rounded-sm px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold",
               badgeToneClasses[tone]
             )}
           >

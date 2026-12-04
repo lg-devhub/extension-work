@@ -25,7 +25,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       aria-label={label}
       title={label}
       className={cn(
-        "relative inline-flex h-9 w-9 items-center justify-center rounded-DEFAULT border border-border bg-surface text-text-secondary transition-colors hover:bg-surface-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+        "relative inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded border border-border bg-surface text-text-secondary transition-colors hover:bg-surface-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
         className
       )}
     >

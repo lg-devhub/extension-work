@@ -52,7 +52,7 @@ export function ExpirationAlertCard({
     return (
       <div
         className={cn(
-          "flex items-center justify-between gap-3 rounded-DEFAULT border p-3 transition-colors",
+          "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 rounded border p-3 transition-colors",
           borderTone
         )}
       >
@@ -63,10 +63,10 @@ export function ExpirationAlertCard({
             size="sm"
           />
           <div className="min-w-0">
-            <p className="text-body-sm font-semibold text-text-primary truncate">
+            <p className="text-body-sm font-semibold text-text-primary break-words">
               {product.name}
             </p>
-            <p className="text-caption text-text-secondary truncate">
+            <p className="text-caption text-text-secondary break-words">
               {formatQuantity(product.quantity, product.unit)} •{" "}
               {formatDateBR(product.expirationDate)}
             </p>
@@ -87,11 +87,11 @@ export function ExpirationAlertCard({
         borderTone
       )}
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <ProductAvatar name={product.name} category={product.category} />
           <div className="min-w-0">
-            <h3 className="font-heading text-card-title font-semibold text-text-primary truncate">
+            <h3 className="font-heading text-card-title font-semibold text-text-primary break-words">
               {product.name}
             </h3>
             <p className="text-caption text-text-secondary">

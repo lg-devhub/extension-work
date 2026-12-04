@@ -151,7 +151,7 @@ export function ProductForm({
             <select
               id="product-category"
               {...register("category")}
-              className="h-10 w-full rounded-DEFAULT border border-border bg-surface px-3 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="h-10 w-full rounded border border-border bg-surface px-3 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               {PRODUCT_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -171,7 +171,7 @@ export function ProductForm({
             <select
               id="product-location"
               {...register("location")}
-              className="h-10 w-full rounded-DEFAULT border border-border bg-surface px-3 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="h-10 w-full rounded border border-border bg-surface px-3 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               {STORAGE_LOCATIONS.map((loc) => (
                 <option key={loc} value={loc}>
@@ -212,7 +212,7 @@ export function ProductForm({
             <select
               id="product-unit"
               {...register("unit")}
-              className="h-10 w-full rounded-DEFAULT border border-border bg-surface px-3 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="h-10 w-full rounded border border-border bg-surface px-3 text-body-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               {MEASUREMENT_UNITS.map((unit) => (
                 <option key={unit.value} value={unit.value}>

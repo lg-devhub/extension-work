@@ -102,7 +102,7 @@ export function ProductAvatar({
 
   const sizeMap = {
     sm: "h-9 w-9 rounded-sm",
-    md: "h-10 w-10 rounded-DEFAULT",
+    md: "h-10 w-10 rounded",
     lg: "h-12 w-12 rounded-lg",
   };
 

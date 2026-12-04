@@ -247,7 +247,7 @@ export function LoginView() {
           {errorMessage ? (
             <div
               role="alert"
-              className="mt-5 flex items-start gap-2.5 rounded-DEFAULT border border-danger/30 bg-danger-subtle px-3.5 py-2.5 text-caption text-danger"
+              className="mt-5 flex items-start gap-2.5 rounded border border-danger/30 bg-danger-subtle px-3.5 py-2.5 text-caption text-danger"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{errorMessage}</span>
@@ -278,7 +278,7 @@ export function LoginView() {
                   if (errorMessage) setErrorMessage(null);
                 }}
                 placeholder="Digite seu e-mail"
-                className="flex h-11 w-full rounded-DEFAULT border border-border bg-surface-secondary/70 px-3.5 py-2 text-body-sm text-text-primary placeholder:text-text-muted transition-all duration-200 focus:border-forest dark:focus:border-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-forest/15 dark:focus:ring-primary/20"
+                className="flex h-11 w-full rounded border border-border bg-surface-secondary/70 px-3.5 py-2 text-body-sm text-text-primary placeholder:text-text-muted transition-all duration-200 focus:border-forest dark:focus:border-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-forest/15 dark:focus:ring-primary/20"
               />
             </div>
 
@@ -301,7 +301,7 @@ export function LoginView() {
                     if (errorMessage) setErrorMessage(null);
                   }}
                   placeholder="Digite sua senha"
-                  className="flex h-11 w-full rounded-DEFAULT border border-border bg-surface-secondary/70 pl-3.5 pr-10 py-2 text-body-sm text-text-primary placeholder:text-text-muted transition-all duration-200 focus:border-forest dark:focus:border-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-forest/15 dark:focus:ring-primary/20"
+                  className="flex h-11 w-full rounded border border-border bg-surface-secondary/70 pl-3.5 pr-10 py-2 text-body-sm text-text-primary placeholder:text-text-muted transition-all duration-200 focus:border-forest dark:focus:border-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-forest/15 dark:focus:ring-primary/20"
                 />
                 <button
                   type="button"
@@ -324,7 +324,7 @@ export function LoginView() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group relative flex h-11 w-full items-center justify-center gap-2 rounded-DEFAULT bg-[#123322] dark:bg-forest px-4 text-body-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#183D2B] dark:hover:bg-primary dark:hover:text-[#101d14] hover:shadow-md active:scale-[0.99] disabled:opacity-70"
+                className="group relative flex h-11 w-full items-center justify-center gap-2 rounded bg-[#123322] dark:bg-forest px-4 text-body-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#183D2B] dark:hover:bg-primary dark:hover:text-[#101d14] hover:shadow-md active:scale-[0.99] disabled:opacity-70"
               >
                 {isSubmitting ? (
                   <>

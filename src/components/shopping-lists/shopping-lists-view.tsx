@@ -102,7 +102,7 @@ export function ShoppingListsView() {
 
       <section
         aria-label="Resumo das listas de compras"
-        className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
+        className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"
       >
         <StatCard
           title="Listas Cadastradas"
@@ -159,7 +159,7 @@ export function ShoppingListsView() {
             {restockSuggestions.map((prod) => (
               <div
                 key={prod.id}
-                className="inline-flex items-center gap-2.5 rounded-DEFAULT border border-border bg-surface-secondary/60 px-3 py-2"
+                className="inline-flex items-center gap-2.5 rounded border border-border bg-surface-secondary/60 px-3 py-2"
               >
                 <div>
                   <p className="text-caption font-semibold text-text-primary">

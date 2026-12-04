@@ -146,7 +146,7 @@ Este documento organiza **todos os próximos passos planejados** para a evoluç�
 
 ## Bloco 4 — Validação Final e Deploy na Vercel
 
-### [ ] Passo 11 — Auditoria completa de responsividade, Dark/Light Mode, Notificações e RBAC
+### [x] Passo 11 — Auditoria completa de responsividade, Dark/Light Mode, Notificações e RBAC
 - **Objetivo:** Verificar ponta a ponta toda a interface e regras de negócio após a conclusão dos Blocos 1, 2 e 3.
 - **O que fazer:**
   - Validar todas as rotas (`/login`, `/dashboard`, `/inventory`, `/shopping-lists`, `/expiration-alerts`, `/waste-history`, `/analytics`, `/settings`) nas resoluções `320px`, `768px`, `1280px` e `1920px` sem rolagem horizontal (`overflow-x`).
@@ -165,7 +165,9 @@ Este documento organiza **todos os próximos passos planejados** para a evoluç�
   - Confirmar `.gitignore` protegendo `database/*.xlsx`, atualizar o `README.md` com as novidades concluídas e marcar os passos finalizados.
 - **Critério de conclusão:** Build de produção verde, modo `VERCEL=1` validado e repositório pronto para `git push` e deploy na Vercel.
 
-> Resultado de 04/12/2026: Passo 12 validado tecnicamente em ambiente local
-> simulando Vercel. Passo 11 com ajustes de responsividade e testes de domínio
-> realizados, mas ainda aberto para inspeção visual completa e validação
-> interativa. Ver [VALIDACAO_FINAL.md](VALIDACAO_FINAL.md).
+> Resultado de 04/12/2026: Passos 11 e 12 validados no escopo funcional
+> da demonstração. As 64 combinações de rota, resolução e tema passaram
+> sem overflow horizontal; a suíte Playwright confirmou os fluxos e as
+> permissões da interface. Build de produção e simulação Vercel aprovados.
+> A autenticação permanece local, sem equivaler a segurança de servidor.
+> Ver [VALIDACAO_FINAL.md](VALIDACAO_FINAL.md).

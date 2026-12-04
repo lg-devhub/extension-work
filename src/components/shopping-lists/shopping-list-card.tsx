@@ -179,7 +179,7 @@ export function ShoppingListCard({
             </Button>
           </div>
 
-          <div className="rounded-DEFAULT border border-border bg-surface-secondary/55 p-3">
+          <div className="rounded border border-border bg-surface-secondary/55 p-3">
             <div className="flex items-center justify-between text-caption">
               <span className="font-medium text-text-primary">
                 Progresso da compra ({purchasedItems.length} de {totalItems}{" "}
@@ -224,7 +224,7 @@ export function ShoppingListCard({
             </div>
           ) : null}
 
-          <div className="divide-y divide-border rounded-DEFAULT border border-border bg-surface">
+          <div className="divide-y divide-border rounded border border-border bg-surface">
             {list.items.length === 0 ? (
               <p className="p-5 text-center text-caption text-text-secondary">
                 Esta lista ainda não possui itens. Adicione produtos abaixo.
@@ -376,7 +376,7 @@ export function ShoppingListCard({
                     onChange={(e) =>
                       setNewItemCategory(e.target.value as ProductCategory)
                     }
-                    className="h-10 w-full rounded-DEFAULT border border-border bg-surface px-2.5 text-caption text-text-primary"
+                    className="h-10 w-full rounded border border-border bg-surface px-2.5 text-caption text-text-primary"
                   >
                     {PRODUCT_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -408,7 +408,7 @@ export function ShoppingListCard({
                     onChange={(e) =>
                       setNewItemUnit(e.target.value as MeasurementUnit)
                     }
-                    className="h-10 w-full rounded-DEFAULT border border-border bg-surface px-2.5 text-caption text-text-primary"
+                    className="h-10 w-full rounded border border-border bg-surface px-2.5 text-caption text-text-primary"
                   >
                     {MEASUREMENT_UNITS.map((u) => (
                       <option key={u.value} value={u.value}>
@@ -522,7 +522,7 @@ export function ShoppingListCard({
                 onChange={(e) =>
                   setDefaultLocation(e.target.value as StorageLocation)
                 }
-                className="h-10 w-full rounded-DEFAULT border border-border bg-surface px-3 text-body-sm text-text-primary"
+                className="h-10 w-full rounded border border-border bg-surface px-3 text-body-sm text-text-primary"
               >
                 {STORAGE_LOCATIONS.map((loc) => (
                   <option key={loc} value={loc}>

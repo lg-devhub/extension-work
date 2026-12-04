@@ -230,10 +230,10 @@ export function NotificationPanel({ open, onClose }: NotificationPanelProps) {
                       }}
                       className="min-w-0 flex-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-start gap-2">
                         <p
                           className={cn(
-                            "truncate text-caption text-text-primary",
+                            "break-words min-w-0 text-caption text-text-primary",
                             !notif.read ? "font-semibold" : "font-medium"
                           )}
                         >

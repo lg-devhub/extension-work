@@ -134,7 +134,7 @@ export function ProductDetailsModal({
         </div>
 
         {product.notes ? (
-          <div className="rounded-DEFAULT border border-border bg-surface p-3.5">
+          <div className="rounded border border-border bg-surface p-3.5">
             <p className="text-caption font-semibold text-text-primary">
               Observações de Conservação
             </p>
@@ -144,7 +144,7 @@ export function ProductDetailsModal({
           </div>
         ) : null}
 
-        <div className="flex items-center justify-between rounded-DEFAULT border border-border bg-surface p-3">
+        <div className="flex items-center justify-between rounded border border-border bg-surface p-3">
           <span className="text-caption font-medium text-text-primary">
             Ajustar quantidade rapidamente
           </span>

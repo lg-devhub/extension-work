@@ -298,4 +298,18 @@ downloads externos no build.
 **Escopo de demonstração:** na Vercel os dados persistem por navegador.
 A autenticação e os papéis atuais são locais e não constituem autenticação
 segura de servidor. Não utilize senhas reais ou reutilizadas nem dados
-confidenciais nessa versão. A auditoria visual completa permanece pendente.
+confidenciais nessa versão. A auditoria visual e funcional do protótipo foi concluída em Chromium, nas resoluções de 320, 768, 1280 e 1920 px e nos dois temas.
+
+### Testes de interface
+
+Com o build executado e o servidor em modo `VERCEL=1`:
+
+```powershell
+npx playwright install chromium
+npm run test:e2e
+```
+
+A suíte verifica 64 combinações de página/resolução/tema e dois fluxos
+completos de ponta a ponta (320 e 1920 px). Os testes usam contextos isolados,
+não modificam as planilhas locais e geram capturas em `test-results/`
+(ignorado pelo Git).

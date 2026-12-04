@@ -78,18 +78,27 @@ export function ExpirationAlertsView() {
   }, [stockedProducts, searchQuery]);
 
   const visibleCategories =
-    selectedTab === "all" ? ORDERED_CATEGORIES : [selectedTab];
+    selectedTab === "all"
+      ? ORDERED_CATEGORIES.filter((category) => groupedByExpiration[category].length > 0)
+      : [selectedTab];
+  const shortCategoryTitles: Record<ExpirationCategory, string> = {
+    expired: "Vencidos",
+    expiring_today: "Hoje",
+    within_3_days: "Até 3 dias",
+    within_7_days: "Até 7 dias",
+    safe: "Seguros",
+  };
 
   return (
     <div className="space-y-6">
       <PageHeader
         title="Alertas de Validade"
-        description="Monitore rigorosamente os prazos de validade dos alimentos em estoque para priorizar o consumo e evitar perdas."
+        description="Consuma primeiro os alimentos que vencem mais cedo."
       />
 
       <section
         aria-label="Resumo por faixa de vencimento"
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"
+        className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-3.5"
       >
         <StatCard
           title="Vencidos"
@@ -129,7 +138,7 @@ export function ExpirationAlertsView() {
           subtitle="Dentro da validade"
           icon={ShieldCheck}
           tone="success"
-          badgeText="Seguro"
+          badgeText="Seguro" className="col-span-2 lg:col-span-1"
         />
       </section>
 
@@ -145,13 +154,13 @@ export function ExpirationAlertsView() {
             aria-selected={selectedTab === "all"}
             onClick={() => setSelectedTab("all")}
             className={cn(
-              "rounded-DEFAULT px-3 py-1.5 text-caption font-semibold transition-colors",
+              "rounded px-3 py-1.5 text-caption font-semibold transition-colors",
               selectedTab === "all"
                 ? "bg-forest text-white"
                 : "bg-surface-secondary text-text-secondary hover:text-text-primary"
             )}
           >
-            Todas as Faixas ({stockedProducts.length})
+            Todas ({stockedProducts.length})
           </button>
 
           {ORDERED_CATEGORIES.map((cat) => {
@@ -167,13 +176,14 @@ export function ExpirationAlertsView() {
                 aria-selected={isSelected}
                 onClick={() => setSelectedTab(cat)}
                 className={cn(
-                  "rounded-DEFAULT px-3 py-1.5 text-caption font-medium transition-colors",
+                  "rounded px-3 py-1.5 text-caption font-medium transition-colors",
                   isSelected
                     ? "bg-forest text-white font-semibold"
                     : "bg-surface-secondary text-text-secondary hover:text-text-primary"
                 )}
               >
-                {meta.title} ({count})
+                <span className="sm:hidden">{shortCategoryTitles[cat]} ({count})</span>
+                <span className="hidden sm:inline">{meta.title} ({count})</span>
               </button>
             );
           })}
@@ -182,13 +192,24 @@ export function ExpirationAlertsView() {
         <SearchInput
           value={searchQuery}
           onChange={setSearchQuery}
-          placeholder="Filtrar produto por nome..."
+          placeholder="Buscar alimento..."
           label="Buscar produto nos alertas"
           className="w-full md:w-64"
         />
       </Card>
 
       <div className="space-y-6">
+        {visibleCategories.length === 0 && (
+          <Card className="flex items-center gap-3 p-4 sm:p-6">
+            <CheckCircle2 className="h-6 w-6 shrink-0 text-success" />
+            <div>
+              <h2 className="font-heading text-card-title font-semibold">Nenhum alimento encontrado</h2>
+              <p className="text-caption text-text-secondary">
+                {searchQuery ? "Tente outro termo de busca." : "Adicione alimentos ao estoque para acompanhar as datas de validade."}
+              </p>
+            </div>
+          </Card>
+        )}
         {visibleCategories.map((cat) => {
           const meta = EXPIRATION_CATEGORY_META[cat];
           const items = groupedByExpiration[cat];
@@ -200,7 +221,7 @@ export function ExpirationAlertsView() {
               className="space-y-3"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-border pb-2.5">
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <h2
                     id={`heading-${cat}`}
                     className="font-heading text-section-title font-bold text-text-primary"

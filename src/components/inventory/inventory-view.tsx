@@ -9,6 +9,8 @@ import {
   Loader2,
   Package,
   Plus,
+  SlidersHorizontal,
+  ChevronDown,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -48,6 +50,7 @@ export function InventoryView() {
   } = useDespensa();
 
   const [isExportingExcel, setIsExportingExcel] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [stockFilter, setStockFilter] = useState("all");
@@ -153,7 +156,7 @@ export function InventoryView() {
     <div className="space-y-6">
       <PageHeader
         title="Meu Estoque"
-        description="Gerencie todos os alimentos armazenados na residência, acompanhe quantidades e controle prazos de validade."
+        description="Acompanhe quantidades, localização e validade dos seus alimentos."
         badge={
           <Badge variant="forest">
             {products.length} {products.length === 1 ? "produto" : "produtos"}
@@ -173,7 +176,7 @@ export function InventoryView() {
                   setIsExportingExcel(false);
                 }
               }}
-              className="w-full sm:w-auto"
+              className="order-2 sm:order-1 w-full sm:w-auto"
             >
               {isExportingExcel ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -185,7 +188,7 @@ export function InventoryView() {
             <Button
               type="button"
               onClick={handleOpenCreate}
-              className="w-full sm:w-auto"
+              className="order-1 sm:order-2 w-full sm:w-auto"
             >
               <Plus className="h-4 w-4" />
               Adicionar Produto
@@ -200,10 +203,15 @@ export function InventoryView() {
             <SearchInput
               value={globalSearchQuery}
               onChange={setGlobalSearchQuery}
-              placeholder="Buscar por nome, categoria ou local..."
+              placeholder="Buscar alimento..."
               label="Buscar produtos no estoque"
             />
 
+            <Button type="button" variant="outline" className="sm:hidden w-full justify-between" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((prev) => !prev)}>
+              <span className="inline-flex items-center gap-2"><SlidersHorizontal className="h-4 w-4" /> Filtros {hasActiveFilters ? "(ativos)" : ""}</span>
+              <ChevronDown className={cn("h-4 w-4 transition-transform", filtersOpen && "rotate-180")} />
+            </Button>
+            <div className={cn("sm:contents", filtersOpen ? "grid gap-2" : "hidden")}>
             <FilterDropdown
               id="filter-category"
               label="Filtrar por categoria"
@@ -243,6 +251,7 @@ export function InventoryView() {
                 { value: "safe", label: "Seguros para Consumo" },
               ]}
             />
+            </div>
           </div>
 
           <div className="flex items-center justify-between sm:justify-end gap-2 pt-1 lg:pt-0">
@@ -259,7 +268,7 @@ export function InventoryView() {
             ) : null}
 
             <div
-              className="inline-flex items-center rounded-DEFAULT border border-border bg-surface-secondary p-0.5"
+              className="inline-flex items-center rounded border border-border bg-surface-secondary p-0.5"
               role="group"
               aria-label="Modo de visualização"
             >
