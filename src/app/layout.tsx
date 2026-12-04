@@ -31,11 +31,17 @@ const THEME_INIT_SCRIPT = `
   try {
     var stored = localStorage.getItem("${THEME_STORAGE_KEY}");
     var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    if (stored === "dark" || (!stored && prefersDark)) {
-      document.documentElement.classList.add("dark");
+    var isDark = stored === "dark" || (!stored && prefersDark);
+    var root = document.documentElement;
+    if (isDark) {
+      root.classList.add("dark");
     } else {
-      document.documentElement.classList.remove("dark");
+      root.classList.remove("dark");
     }
+    var scheme = isDark ? "only dark" : "only light";
+    root.style.colorScheme = scheme;
+    var meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) meta.setAttribute("content", scheme);
   } catch (e) {}
 })();
 `;
@@ -52,6 +58,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <meta name="color-scheme" content="only light" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-background text-text-primary antialiased">

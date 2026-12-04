@@ -72,7 +72,7 @@ src/
     inventory-service.ts          # CRUD de produtos, ajuste de quantidade, métricas de estoque
     shopping-service.ts           # Listas, itens, status e conversão para o estoque
     waste-service.ts              # Descartes, dedução do estoque e métricas de desperdício
-    persistence-service.ts        # localStorage validado com Zod
+    persistence-service.ts        # localStorage (dados) + sessionStorage (sessão por aba) validados com Zod
     excel-client-service.ts       # Cliente HTTP para /api/database/* e /api/excel/* + download .xlsx
   lib/
     constants.ts                  # Categorias, unidades, locais, rótulos e THEME_STORAGE_KEY

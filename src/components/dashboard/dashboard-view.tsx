@@ -105,7 +105,7 @@ export function DashboardView() {
             <Button
               type="button"
               onClick={() => setAddProductOpen(true)}
-              className="col-span-2 xl:col-span-1 w-full bg-white text-[#183D2B] hover:bg-[#EAF4EE] dark:hover:text-[#183D2B] font-semibold"
+              className="col-span-2 xl:col-span-1 w-full bg-white text-[#183D2B] hover:bg-[#EAF4EE] dark:bg-primary dark:text-[#101d14] dark:hover:bg-primary/90 font-semibold"
             >
               <Plus className="h-4 w-4" />
               Adicionar Produto

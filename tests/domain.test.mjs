@@ -128,6 +128,41 @@ test("persistência local recupera os dados e a sessão depois da reabertura", (
   }
 });
 
+test("sessão de login usa sessionStorage por aba e limpa legado do localStorage", () => {
+  const localMem = new Map();
+  const sessionMem = new Map();
+  const original = globalThis.window;
+  globalThis.window = {
+    localStorage: {
+      getItem: (key) => localMem.get(key) ?? null,
+      setItem: (key, value) => localMem.set(key, value),
+      removeItem: (key) => localMem.delete(key),
+    },
+    sessionStorage: {
+      getItem: (key) => sessionMem.get(key) ?? null,
+      setItem: (key, value) => sessionMem.set(key, value),
+      removeItem: (key) => sessionMem.delete(key),
+    },
+  };
+  try {
+    const session = auth.createSession(DEFAULT_ADMIN_ACCOUNT);
+    localMem.set(persistence.AUTH_SESSION_KEY, JSON.stringify(session));
+    assert.equal(persistence.loadSession(), null);
+    assert.equal(localMem.has(persistence.AUTH_SESSION_KEY), false);
+
+    persistence.saveSession(session);
+    assert.deepEqual(persistence.loadSession(), session);
+    assert.equal(sessionMem.has(persistence.AUTH_SESSION_KEY), true);
+    assert.equal(localMem.has(persistence.AUTH_SESSION_KEY), false);
+
+    persistence.saveSession(null);
+    assert.equal(persistence.loadSession(), null);
+  } finally {
+    if (original === undefined) delete globalThis.window;
+    else globalThis.window = original;
+  }
+});
+
 test("exportação e importação Excel preservam dados e contas em arquivos separados", async () => {
   const product = sampleProduct();
   const snapshot = {

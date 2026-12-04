@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
@@ -18,8 +18,7 @@ import { cn } from "@/lib/utils";
 
 export function LoginView() {
   const router = useRouter();
-  const { login, refreshFromDatabase, storageMode, currentSession, isHydrated } =
-    useDespensa();
+  const { login, refreshFromDatabase, storageMode } = useDespensa();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -27,12 +26,6 @@ export function LoginView() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [shakeKey, setShakeKey] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    if (isHydrated && currentSession) {
-      router.replace("/dashboard");
-    }
-  }, [isHydrated, currentSession, router]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

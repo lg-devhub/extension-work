@@ -61,11 +61,11 @@
 
   html {
     @apply antialiased scroll-smooth;
-    color-scheme: light;
+    color-scheme: only light;
   }
 
   html.dark {
-    color-scheme: dark;
+    color-scheme: only dark;
   }
 
   body {

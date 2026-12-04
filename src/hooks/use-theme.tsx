@@ -26,11 +26,15 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 function applyThemeClass(theme: ThemeMode) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
+  const scheme = theme === "dark" ? "only dark" : "only light";
   if (theme === "dark") {
     root.classList.add("dark");
   } else {
     root.classList.remove("dark");
   }
+  root.style.colorScheme = scheme;
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) meta.setAttribute("content", scheme);
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

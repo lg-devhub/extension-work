@@ -135,11 +135,23 @@ export function savePersistedState(state: PersistedState): void {
   }
 }
 
+function getSessionStorage(): Storage | null {
+  if (typeof window === "undefined") return null;
+  if (window.sessionStorage) return window.sessionStorage;
+  return window.localStorage ?? null;
+}
+
 export function loadSession(): AuthenticatedSession | null {
   if (typeof window === "undefined") return null;
   try {
+    if (window.sessionStorage) {
+      // Remove sessões antigas salvas permanentemente em localStorage.
+      window.localStorage?.removeItem(AUTH_SESSION_KEY);
+    }
+    const storage = getSessionStorage();
+    if (!storage) return null;
     const parsed = authenticatedSessionSchema.safeParse(
-      safeParseJSON(window.localStorage.getItem(AUTH_SESSION_KEY))
+      safeParseJSON(storage.getItem(AUTH_SESSION_KEY))
     );
     return parsed.success ? parsed.data : null;
   } catch {
@@ -150,10 +162,15 @@ export function loadSession(): AuthenticatedSession | null {
 export function saveSession(session: AuthenticatedSession | null): void {
   if (typeof window === "undefined") return;
   try {
+    if (window.sessionStorage) {
+      window.localStorage?.removeItem(AUTH_SESSION_KEY);
+    }
+    const storage = getSessionStorage();
+    if (!storage) return;
     if (session) {
-      window.localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+      storage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
     } else {
-      window.localStorage.removeItem(AUTH_SESSION_KEY);
+      storage.removeItem(AUTH_SESSION_KEY);
     }
   } catch {
     // Ignora erros de armazenamento

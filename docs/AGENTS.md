@@ -77,7 +77,8 @@ Mantenha a estética de **SaaS moderno com minimalismo orgânico**. Evite gradie
 
 1. **Acesso Inicial Obrigatório pelo Login (`/login`):**
    - O site **nunca** deve abrir direto no painel sem autenticação.
-   - `src/app/page.tsx` redireciona para `/login`.
+   - `src/app/page.tsx` redireciona para `/login`, e `LoginView` nunca pula automaticamente para `/dashboard`.
+   - A sessão autenticada (`despensa_mais_auth_session_v1`) é mantida em `sessionStorage` por aba (ao abrir uma nova aba ou reabrir o navegador, o login é solicitado novamente).
    - Todas as rotas dentro de `src/app/(dashboard)/` são protegidas pelo componente `AuthGuard` (`src/components/auth/auth-guard.tsx`), que redireciona usuários não autenticados para `/login`.
 2. **Tela de Login (`src/components/auth/login-view.tsx`):**
    - Segue layout dividido com painel diagonal verde à esquerda (*"Despensa+ — Controle. Organize. Cresça."*) e cartão branco animado à direita.
@@ -102,7 +103,7 @@ Mantenha a estética de **SaaS moderno com minimalismo orgânico**. Evite gradie
 - `src/app/(dashboard)/*`: Páginas principais (`dashboard`, `inventory`, `shopping-lists`, `expiration-alerts`, `waste-history`, `analytics`, `settings`).
 - `src/data/initial-data.ts`: Contém exclusivamente `DEFAULT_ADMIN_ACCOUNT`, `createInitialUserAccounts` e `INITIAL_USER_PREFERENCES` (sem dados fictícios).
 - `src/hooks/use-despensa.tsx`: Contexto centralizado (`DespensaProvider`) — **apenas orquestra** estado React, atividades e toasts; toda regra de negócio fica em `src/services/`.
-- `src/services/`: Funções puras e imutáveis de domínio que retornam `ServiceResult<T>` (`auth-service`, `inventory-service`, `shopping-service`, `waste-service`, `persistence-service`). A persistência atual usa `localStorage` (`despensa_mais_state_v2` e `despensa_mais_auth_session_v1`) com validação Zod na leitura.
+- `src/services/`: Funções puras e imutáveis de domínio que retornam `ServiceResult<T>` (`auth-service`, `inventory-service`, `shopping-service`, `waste-service`, `persistence-service`). A persistência no navegador usa `localStorage` (`despensa_mais_state_v2`) para dados e `sessionStorage` (`despensa_mais_auth_session_v1`) para a sessão da aba, com validação Zod na leitura.
 - `src/lib/validators.ts`: **Fonte única** dos schemas Zod (formulários, serviços, hidratação e futuras rotas de API). Nunca declare schemas inline em componentes.
 - `src/lib/id.ts`: `generateId(prefix)` (UUID) — obrigatório para qualquer novo registro (nunca `Date.now()` puro).
 - `src/lib/notifications-engine.ts`: Motor puro que deriva as notificações do estado real.
